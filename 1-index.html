@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f5132">
+<title>إيطاليانو — تعلّم الإيطالية بالعربي</title>
+<meta name="description" content="تطبيق مجاني لتعلّم اللغة الإيطالية للناطقين بالعربية: الحروف والتنطق، عبارات يومية، أرقام، مفردات واختبارات. يعمل على الموبايل بدون تحميل.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="إيطاليانو">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f5132'/%3E%3Crect x='6' y='8' width='6' height='16' fill='%23177a4b'/%3E%3Crect x='12' y='8' width='8' height='16' fill='%23f7f4ee'/%3E%3Crect x='20' y='8' width='6' height='16' fill='%23c0323c'/%3E%3C/svg%3E">
+<style>
+/* إيطاليانو — styles */
+:root{
+  --bg:#f7f4ee; --card:#ffffff; --ink:#191919; --muted:#6d6a63;
+  --green:#0f5132; --green2:#177a4b; --red:#c0323c; --gold:#b98900;
+  --line:#e9e3d8; --chip:#efe9dd;
+  --radius:18px; --shadow:0 1px 2px rgba(20,20,20,.05), 0 6px 18px rgba(20,20,20,.05);
+  --fs-it:1.32rem;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI","Noto Naskh Arabic","Geeza Pro",Tahoma,Arial,sans-serif;
+  font-size:16px; line-height:1.65;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom));
+  -webkit-text-size-adjust:100%;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,h4{margin:0;line-height:1.3}
+p{margin:0}
+.it{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+
+/* top bar */
+.topbar{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));
+  background:rgba(247,244,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.flag{display:inline-flex;width:26px;height:26px;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.06);flex:0 0 auto}
+.flag i{flex:1}
+.flag i:nth-child(1){background:var(--green2)}
+.flag i:nth-child(2){background:#fff}
+.flag i:nth-child(3){background:var(--red)}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15}
+.brand-txt b{font-size:1.06rem;letter-spacing:.2px}
+.brand-txt small{font-size:.66rem;color:var(--muted)}
+.xp{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:5px 11px;font-size:.85rem;box-shadow:var(--shadow);flex:0 0 auto}
+.xp b{color:var(--green)}
+
+/* layout */
+#view{max-width:560px;margin:0 auto;padding:14px 14px 8px}
+.sec{margin:0 0 20px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 10px}
+.sec-head h2{font-size:1.02rem}
+.sec-head a,.sec-head span{font-size:.8rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+.card + .card{margin-top:10px}
+.muted{color:var(--muted)}
+.small{font-size:.82rem}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;border-radius:22px;padding:20px 18px 18px;color:#fff;
+  background:linear-gradient(150deg,#136b43 0%,#0f5132 55%,#0b3d26 100%);box-shadow:var(--shadow);
+}
+.hero::after{content:"";position:absolute;inset:auto -40px -70px auto;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.16),transparent 70%)}
+.hero h2{font-size:1.42rem;margin-bottom:6px}
+.hero p{font-size:.92rem;color:#dcefe4;max-width:32ch}
+.hero .cta{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 16px;
+  border-radius:14px;font-weight:600;font-size:.92rem;border:1px solid transparent}
+.btn-light{background:#fff;color:var(--green)}
+.btn-ghost{border-color:rgba(255,255,255,.5);color:#fff}
+.btn-primary{background:var(--green);color:#fff}
+.btn-soft{background:var(--chip);color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);min-height:92px}
+.tile .ico{font-size:1.25rem}
+.tile b{font-size:.95rem}
+.tile small{color:var(--muted);font-size:.75rem}
+.tile:active{background:#fdfbf7}
+
+/* progress bars */
+.stat{margin:12px 0 0}
+.stat .row{display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:5px}
+.bar{height:9px;border-radius:99px;background:var(--chip);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--green));border-radius:99px}
+.badges{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.badge{background:var(--chip);border-radius:12px;padding:8px 11px;font-size:.8rem;display:flex;gap:6px;align-items:center}
+.badge b{color:var(--green)}
+
+/* daily phrase */
+.daily{background:linear-gradient(160deg,#fff,#fbf7ee);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;box-shadow:var(--shadow)}
+.daily .it{font-size:1.3rem;font-weight:700;text-align:right}
+.daily .ar{font-size:.95rem;margin-top:4px}
+.daily .tr{font-size:.8rem;color:var(--muted);margin-top:2px}
+
+/* chips */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font-size:.83rem;min-height:38px}
+.chip[aria-pressed="true"],.chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+
+/* alphabet */
+.letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:9px}
+.letter{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center;box-shadow:var(--shadow)}
+.letter .big{font-size:1.5rem;font-weight:700;direction:ltr;display:block;line-height:1.2}
+.letter .nm{font-size:.78rem;color:var(--muted);margin-top:2px}
+.letter.on{border-color:var(--green);background:#f2f9f4}
+.detail{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.detail .big{font-size:2rem;font-weight:700;direction:ltr;text-align:right}
+.kv{display:flex;gap:8px;font-size:.9rem;margin-top:8px}
+.kv span:first-child{color:var(--muted);min-width:74px}
+.ex{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:.9rem}
+.ex .it{font-weight:600}
+
+/* rules accordion */
+details.rule{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+details.rule + details.rule{margin-top:8px}
+details.rule summary{font-weight:600;font-size:.93rem;cursor:pointer;list-style:none}
+details.rule summary::-webkit-details-marker{display:none}
+details.rule summary::before{content:"▾";float:left;color:var(--muted);transition:.2s}
+details.rule[open] summary::before{transform:rotate(180deg)}
+details.rule .body{font-size:.88rem;color:#333;margin-top:8px}
+details.rule .body .ex{font-size:.85rem}
+
+/* word list */
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:9px}
+.word{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:1px;position:relative}
+.word .it{font-size:1.02rem;font-weight:700}
+.word .ar{font-size:.85rem}
+.word .tr{font-size:.72rem;color:var(--muted)}
+.word .acts{display:flex;gap:4px;margin-top:6px}
+.iconbtn{width:34px;height:34px;border-radius:10px;background:var(--chip);display:inline-flex;align-items:center;justify-content:center;font-size:.95rem}
+.iconbtn.on{background:#e6f4ea;color:var(--green)}
+.word.learned{border-color:#bfe0cb;background:#f6fbf7}
+
+/* phrase rows */
+.phrase{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow);display:flex;gap:10px;align-items:flex-start}
+.phrase + .phrase{margin-top:8px}
+.phrase .txt{flex:1;min-width:0}
+.phrase .it{font-size:1.08rem;font-weight:700}
+.phrase .ar{font-size:.88rem;margin-top:2px}
+.phrase .tr{font-size:.75rem;color:var(--muted);margin-top:1px}
+
+/* numbers */
+.numgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.num{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:9px 10px;box-shadow:var(--shadow)}
+.num .n{font-size:.72rem;color:var(--muted);direction:ltr;text-align:right}
+.num .it{font-size:1rem;font-weight:700}
+.num .tr{font-size:.72rem;color:var(--muted)}
+
+/* quiz */
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.qmeta{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-bottom:10px}
+.qprompt{font-size:1.25rem;font-weight:700;margin:6px 0 14px;text-align:center}
+.qprompt.small{font-size:1rem;font-weight:600;color:var(--muted)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{min-height:50px;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:11px 14px;text-align:right;font-size:1rem}
+.opt.correct{border-color:#2e9e63;background:#eefaf2}
+.opt.wrong{border-color:var(--red);background:#fdeff0}
+.opt:disabled{opacity:1}
+.feedback{margin-top:12px;font-size:.9rem;padding:10px 12px;border-radius:12px;background:var(--chip)}
+.feedback.ok{background:#eefaf2;color:#12603b}
+.feedback.no{background:#fdeff0;color:#8f2029}
+.result{text-align:center;padding:8px 0}
+.result .score{font-size:2.6rem;font-weight:800;color:var(--green);line-height:1.1}
+.result .of{font-size:.85rem;color:var(--muted)}
+
+/* tabbar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:space-around;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.tabbar a{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:.68rem;color:var(--muted);
+  padding:4px 6px;border-radius:12px;min-width:56px;min-height:48px;justify-content:center}
+.tabbar a span{font-size:1.15rem;line-height:1.1}
+.tabbar a b{font-weight:600}
+.tabbar a[aria-current="page"]{color:var(--green);background:#eef6f0}
+
+/* toast */
+.toast{position:fixed;bottom:calc(92px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,20px);
+  background:#1f1f1f;color:#fff;padding:9px 15px;border-radius:999px;font-size:.82rem;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:86vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.footnote{font-size:.75rem;color:var(--muted);text-align:center;padding:14px 6px 4px}
+/* icons + monograms */
+.ico{display:inline-flex;align-items:center;justify-content:center;color:var(--green)}
+.tile .ico{color:var(--green);margin-bottom:2px}
+.tabbar .ico{color:inherit}
+.iconbtn svg{width:18px;height:18px}
+.mono{width:34px;height:34px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:1rem;margin-bottom:4px}
+.badge svg{width:14px;height:14px}
+.letters{direction:ltr}
+.letter .nm{direction:rtl}
+
+/* level bar */
+.levelbar{position:sticky;top:calc(48px + env(safe-area-inset-top));z-index:19;display:flex;align-items:center;gap:7px;
+  padding:8px 14px;background:rgba(247,244,238,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);overflow-x:auto}
+.levelbar .lbl{font-size:.75rem;color:var(--muted);flex:0 0 auto}
+.lvl{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:.8rem;min-height:34px;font-weight:600}
+.lvl.on{background:var(--green);color:#fff;border-color:var(--green)}
+
+/* dialogue */
+.bubble{display:flex;gap:8px;margin-bottom:10px}
+.bubble .who{flex:0 0 auto;width:56px;font-size:.7rem;color:var(--muted);padding-top:4px;text-align:center}
+.bubble .say{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:var(--shadow)}
+.bubble.b .say{background:#f2f9f4}
+.bubble .it{font-size:1.02rem;font-weight:600}
+.bubble .ar{font-size:.85rem;color:#333;margin-top:3px}
+.bubble .spk{margin-top:6px}
+
+/* conjugation */
+.verb{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+.verb + .verb{margin-top:10px}
+.verb h3{font-size:1.05rem;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.verb h3 small{font-weight:400;color:var(--muted);font-size:.78rem}
+.tense{margin-top:10px}
+.tense .tn{font-size:.78rem;color:var(--muted);margin-bottom:4px}
+.conjrow{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed #efe9dd;font-size:.9rem}
+.conjrow:last-child{border-bottom:0}
+.conjrow .p{color:var(--muted);font-size:.82rem}
+.conjrow .f{direction:ltr;font-weight:600}
+
+/* reading */
+.read{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.read p{font-size:.98rem;line-height:1.9;direction:ltr;text-align:left;margin-bottom:10px;font-family:"Segoe UI",Roboto,Arial,sans-serif}
+.read .ar p{direction:rtl;text-align:right;font-size:.9rem;color:#333;font-family:inherit;line-height:1.85}
+.toggle{display:inline-flex;gap:6px;background:var(--chip);border-radius:999px;padding:4px;margin-bottom:10px}
+.toggle button{padding:6px 14px;border-radius:999px;font-size:.82rem;min-height:34px}
+.toggle button.on{background:#fff;box-shadow:var(--shadow);font-weight:600}
+.qbox{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.qbox .qq{font-size:.92rem;font-weight:600;margin-bottom:8px}
+.qopt{display:block;width:100%;text-align:right;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:7px;font-size:.9rem;min-height:44px}
+.qopt.correct{border-color:#2e9e63;background:#eefaf2}
+.qopt.wrong{border-color:var(--red);background:#fdeff0}
+
+/* videos */
+.vcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin-bottom:12px}
+.vthumb{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#111;border:0;padding:0}
+.vthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.vthumb .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:2rem;
+  background:rgba(0,0,0,.18);text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.vmeta{padding:11px 13px}
+.vmeta b{display:block;font-size:.95rem;line-height:1.4}
+.vmeta small{color:var(--muted);font-size:.75rem}
+.vframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+
+/* order question */
+.build{min-height:52px;border:1.5px dashed var(--line);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;background:#fdfbf7;margin-bottom:10px}
+.wchip{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-size:.95rem;direction:ltr;min-height:40px}
+.wchip.used{opacity:.35}
+.wchip.inbuild{background:#eef6f0;border-color:#bfe0cb}
+
+/* exam */
+.examcard{background:linear-gradient(150deg,#136b43,#0f5132);color:#fff;border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.examcard h3{font-size:1.05rem}
+.examcard p{font-size:.82rem;color:#dcefe4;margin-top:4px}
+.examcard .btn{margin-top:12px}
+.pass{background:#eefaf2;color:#12603b}
+.fail{background:#fdeff0;color:#8f2029}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/home">
+    <span class="flag" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="brand-txt"><b>إيطاليانو</b><small dir="ltr">Impara l'italiano</small></span>
+  </a>
+  <a class="xp" id="xpChip" href="#/progress" aria-label="نقاطك وتقدمك"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" style="color:#b98900"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg> <b id="xpVal">0</b></a>
+</header>
+<div id="levelbar" class="levelbar"></div>
+
+<main id="view" aria-live="polite"></main>
+
+<nav class="tabbar" id="tabbar" aria-label="التنقل">
+  <a href="#/home" data-tab="home"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.6 12 3l9 7.6V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><b>الرئيسية</b></a>
+  <a href="#/lessons" data-tab="lessons"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7.5h7M8 11h7"/></svg></span><b>دروس</b></a>
+  <a href="#/vocab" data-tab="vocab"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><b>كلمات</b></a>
+  <a href="#/videos" data-tab="videos"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m10 8.4 6 3.6-6 3.6z"/></svg></span><b>فيديو</b></a>
+  <a href="#/quiz" data-tab="quiz"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></span><b>اختبار</b></a>
+</nav>
+
+<div id="toast" class="toast" role="status"></div>
+<script>
+/* إيطاليانو — المحتوى (المستوى الأول) */
+const ITALIANO = {
+
+  alphabet: [
+    { l:"A a", name:"آ", sound:"فتحة طويلة زي «ما»", ex:{ it:"amore", ar:"حب", tr:"أموري" } },
+    { l:"B b", name:"بي", sound:"ب", ex:{ it:"bene", ar:"جيد / بخير", tr:"بينِه" } },
+    { l:"C c", name:"تشي", sound:"«ك» أو «تش» حسب الحرف اللي بعدها", ex:{ it:"casa", ar:"بيت", tr:"كازا" } },
+    { l:"D d", name:"دي", sound:"د", ex:{ it:"dove", ar:"أين", tr:"دوفِه" } },
+    { l:"E e", name:"إيه", sound:"إيه قصيرة (مفتوحة أو مقفولة)", ex:{ it:"essere", ar:"يكون", tr:"إسِّيرِه" } },
+    { l:"F f", name:"إفّي", sound:"ف", ex:{ it:"fare", ar:"يفعل / يعمل", tr:"فارِه" } },
+    { l:"G g", name:"جي", sound:"«ج» مصرية قوية أو ج زي j الإنجليزية", ex:{ it:"gatto", ar:"قطة", tr:"جاتّو" } },
+    { l:"H h", name:"أكّا", sound:"صامت تماماً — بيتكتب ومش بيتنطق", ex:{ it:"hotel", ar:"فندق", tr:"أوتيل" } },
+    { l:"I i", name:"إي", sound:"إي قصيرة", ex:{ it:"isola", ar:"جزيرة", tr:"إيزولا" } },
+    { l:"L l", name:"إلّي", sound:"ل", ex:{ it:"luna", ar:"قمر", tr:"لونا" } },
+    { l:"M m", name:"إمّي", sound:"م", ex:{ it:"mare", ar:"بحر", tr:"مارِه" } },
+    { l:"N n", name:"إنّي", sound:"ن", ex:{ it:"notte", ar:"ليل", tr:"نوتِّه" } },
+    { l:"O o", name:"أو", sound:"أو قصيرة زي «دو»", ex:{ it:"oro", ar:"ذهب", tr:"أورو" } },
+    { l:"P p", name:"پي", sound:"پ (مش ب)", ex:{ it:"pane", ar:"خبز", tr:"پانِه" } },
+    { l:"Q q", name:"كو", sound:"بتيجي دايماً قبل u وتنطق «كو»", ex:{ it:"acqua", ar:"ماء", tr:"أكّوا" } },
+    { l:"R r", name:"إرّي", sound:"ر بسيطة مكرّرة شوية", ex:{ it:"Roma", ar:"روما", tr:"روما" } },
+    { l:"S s", name:"إسّي", sound:"س، وساعات ز بين حرفين متحركين", ex:{ it:"sole", ar:"شمس", tr:"سولِه" } },
+    { l:"T t", name:"تي", sound:"ت", ex:{ it:"tempo", ar:"وقت / طقس", tr:"تيمپو" } },
+    { l:"U u", name:"أو", sound:"أو قصيرة زي «تو»", ex:{ it:"uva", ar:"عنب", tr:"أوڤا" } },
+    { l:"V v", name:"ڤو", sound:"ڤ (ف بتترعش)", ex:{ it:"vino", ar:"نبيذ", tr:"ڤينو" } },
+    { l:"Z z", name:"زيتا", sound:"تس أو دز", ex:{ it:"zaino", ar:"شنطة ضهر", tr:"دزاينو" } },
+    { l:"J j", name:"إي لونجا", sound:"حرف أجنبي (في كلمات مستعارة) — زي ي", ex:{ it:"jeans", ar:"چينز", tr:"جينز" } },
+    { l:"K k", name:"كاپّا", sound:"حرف أجنبي — ك", ex:{ it:"kiwi", ar:"كيوي", tr:"كيوي" } },
+    { l:"W w", name:"دوپيا ڤو", sound:"حرف أجنبي — و", ex:{ it:"web", ar:"ويب", tr:"ويب" } },
+    { l:"X x", name:"إكس", sound:"حرف أجنبي — كس", ex:{ it:"taxi", ar:"تاكسي", tr:"تاكسي" } },
+    { l:"Y y", name:"إپسيلون", sound:"حرف أجنبي — ي", ex:{ it:"yoga", ar:"يوغا", tr:"يوغا" } }
+  ],
+
+  rules: [
+    { t:"الحروف المزدوجة (doppie)", b:"لما تلاقي حرفين زي بعض ورا بعض، تنطق الحرف مشدّد وطويل شوية. الفرق بيفرّق في المعنى.",
+      ex:[{ it:"mamma", ar:"ماما", tr:"مامّا" },{ it:"pala / palla", ar:"كوريك / كورة", tr:"پالا / پالّا" }] },
+    { t:"C: إمتى «ك» وإمتى «تش»", b:"قبل a, o, u تنطق «ك». قبل e, i تنطق «تش». ولو بعدها h ترجع «ك».",
+      ex:[{ it:"casa / come / cucina", ar:"بيت / إزاي / مطبخ", tr:"كازا / كومِه / كوتشينا" },{ it:"cinema / ciao", ar:"سينما / تشاو", tr:"تشينِما / تشاو" },{ it:"chiave", ar:"مفتاح", tr:"كياڤِه" }] },
+    { t:"G: إمتى «ج» قوية وإمتى خفيفة", b:"قبل a, o, u ج مصرية قوية. قبل e, i ج خفيفة زي j في الإنجليزية. ولو بعدها h ترجع قوية.",
+      ex:[{ it:"gatto / grande", ar:"قطة / كبير", tr:"جاتّو / جرانده" },{ it:"gelato / oggi", ar:"جيلاتي / النهاردة", tr:"جيلاتو / أوجّي" },{ it:"spaghetti", ar:"سپاجيتي", tr:"سپاجيتّي" }] },
+    { t:"GLI = «لي» ممدودة", b:"أشهر صوت في الإيطالي: li بس ممدودة ولسانك لازق في سقف الحلق.",
+      ex:[{ it:"famiglia", ar:"عيلة", tr:"فاميليا" },{ it:"figlio", ar:"ابن", tr:"فيليو" }] },
+    { t:"GN = «ني»", b:"زي gn في كلمات كتير، بتنطق ني مدمجة.",
+      ex:[{ it:"bagno", ar:"حمام", tr:"بانيو" },{ it:"gnocchi", ar:"نيوكي (أكلة)", tr:"نيوكّي" }] },
+    { t:"SC: «ش» ولا «سك»", b:"قبل e, i تنطق «ش». قبل a, o, u تنطق «سك».",
+      ex:[{ it:"pesce", ar:"سمك", tr:"پيشِه" },{ it:"scienza", ar:"علم", tr:"شينزا" },{ it:"scuola", ar:"مدرسة", tr:"سكوولا" }] },
+    { t:"H صامت", b:"الـ h مش بتتنطق أبداً. وظيفتها تغيّر نطق c و g، أو تفرّق بين كلمات زي ho و o.",
+      ex:[{ it:"ho", ar:"عندي", tr:"أو" },{ it:"hanno", ar:"عندهم", tr:"أنّو" }] },
+    { t:"Z = «تس» أو «دز»", b:"بتنطق تس في كلمات كتير، ودز في كلمات تانية. الاثنين مقبولين في الأول.",
+      ex:[{ it:"pizza", ar:"پيتزا", tr:"پيتسا" },{ it:"zero", ar:"صفر", tr:"دزيرو" }] },
+    { t:"النبر والعلامات (à è ì ò ù)", b:"العلامة فوق الحرف بتقولك النبر هنا. الغالب النبر على المقطع قبل الأخير.",
+      ex:[{ it:"città", ar:"مدينة", tr:"تشيتّà" },{ it:"caffè", ar:"قهوة", tr:"كافّè" },{ it:"università", ar:"جامعة", tr:"أونيڤرسيتà" }] },
+    { t:"كل حرف متحرك بيتنطق", b:"a e i o u كلهم واضحين، مفيش حرف بيتاكل. وأغلب الكلمات بتخلص بحرف متحرك.",
+      ex:[{ it:"buongiorno", ar:"صباح الخير", tr:"بونجورنو" },{ it:"grazie", ar:"شكراً", tr:"جراتسيه" }] }
+  ],
+
+  phrases: [
+    { cat:"تحيات", items:[
+      { it:"Buongiorno", ar:"صباح الخير / نهارك سعيد", tr:"بونجورنو" },
+      { it:"Buonasera", ar:"مساء الخير", tr:"بوناسيرا" },
+      { it:"Buonanotte", ar:"تصبح على خير", tr:"بونانوتِّه" },
+      { it:"Ciao", ar:"أهلاً / باي", tr:"تشاو" },
+      { it:"Salve", ar:"أهلاً (شبه رسمي)", tr:"سالڤِه" },
+      { it:"Arrivederci", ar:"إلى اللقاء", tr:"أريفيديرتشي" },
+      { it:"A presto", ar:"أشوفك قريب", tr:"آ پرِستو" },
+      { it:"Come stai?", ar:"إزيك؟", tr:"كومِه ستاي" },
+      { it:"Sto bene, grazie", ar:"أنا كويس، شكراً", tr:"ستو بينِه، جراتسيه" }
+    ]},
+    { cat:"تعارف", items:[
+      { it:"Come ti chiami?", ar:"اسمك إيه؟", tr:"كومِه تي كيامي" },
+      { it:"Mi chiamo Mohamed", ar:"اسمي محمد", tr:"مي كيامو محمد" },
+      { it:"Piacere", ar:"تشرفنا", tr:"پياتشيرِه" },
+      { it:"Di dove sei?", ar:"انت منين؟", tr:"دي دوڤِه ساي" },
+      { it:"Sono egiziano", ar:"أنا مصري", tr:"سونو إجيتسيانو" },
+      { it:"Abito al Cairo", ar:"ساكن في القاهرة", tr:"أبيتو آل كايرو" },
+      { it:"Quanti anni hai?", ar:"عندك كام سنة؟", tr:"كوانتي أنّي أي" },
+      { it:"Parlo un po' di italiano", ar:"بتكلم إيطالي شوية", tr:"پارلو أون پو دي إيتاليانو" }
+    ]},
+    { cat:"أدب ومجاملة", items:[
+      { it:"Per favore", ar:"من فضلك", tr:"پر فاڤورِه" },
+      { it:"Grazie mille", ar:"شكراً جزيلاً", tr:"جراتسيه ميلِّه" },
+      { it:"Prego", ar:"العفو", tr:"پرِجو" },
+      { it:"Scusi", ar:"لو سمحت / آسف (رسمي)", tr:"سكوزي" },
+      { it:"Mi dispiace", ar:"أنا آسف", tr:"مي ديسپياتشِه" },
+      { it:"Non c'è problema", ar:"مفيش مشكلة", tr:"نون تشيه پرّوبلِما" },
+      { it:"Va bene", ar:"تمام", tr:"ڤا بينِه" },
+      { it:"Certo", ar:"أكيد", tr:"تشيرتو" }
+    ]},
+    { cat:"أسئلة أساسية", items:[
+      { it:"Non capisco", ar:"مش فاهم", tr:"نون كاپيسكو" },
+      { it:"Puoi ripetere?", ar:"ممكن تعيد؟", tr:"پووي ريپيتِرِه" },
+      { it:"Come si dice...?", ar:"إزاي بتقول...؟", tr:"كومِه سي ديتشِه" },
+      { it:"Che cosa è questo?", ar:"ده إيه؟", tr:"كِه كوزا إيه كويستو" },
+      { it:"Quanto costa?", ar:"بكام؟", tr:"كوانتو كوستا" },
+      { it:"Dov'è il bagno?", ar:"فين الحمام؟", tr:"دوڤيه إل بانيو" },
+      { it:"Parli inglese?", ar:"بتتكلم إنجليزي؟", tr:"پارلي إنجليزِه" },
+      { it:"Che ore sono?", ar:"الساعة كام؟", tr:"كِه أورِه سونو" }
+    ]},
+    { cat:"في المطعم", items:[
+      { it:"Un tavolo per due", ar:"طربيزة لاتنين", tr:"أون تاڤولو پر دوِه" },
+      { it:"Il menù, per favore", ar:"المنيو لو سمحت", tr:"إل مينو، پر فاڤورِه" },
+      { it:"Vorrei un caffè", ar:"عايز قهوة", tr:"ڤورّي أون كافّيه" },
+      { it:"Un po' d'acqua", ar:"شوية مياه", tr:"أون پو دأكّوا" },
+      { it:"Il conto, per favore", ar:"الحساب لو سمحت", tr:"إل كونتو، پر فاڤورِه" },
+      { it:"È delizioso", ar:"ده لذيذ", tr:"إيه ديليزيوزو" },
+      { it:"Sono vegetariano", ar:"أنا نباتي", tr:"سونو ڤيجيتاريانو" },
+      { it:"Senza carne", ar:"من غير لحمة", tr:"سينزا كارنِه" }
+    ]},
+    { cat:"تسوّق", items:[
+      { it:"Quanto costa questo?", ar:"ده بكام؟", tr:"كوانتو كوستا كويستو" },
+      { it:"Posso pagare con la carta?", ar:"ممكن أدفع بالكارت؟", tr:"پوسّو پاگارِه كون لا كارتا" },
+      { it:"È troppo caro", ar:"ده غالي أوي", tr:"إيه تروپّو كارو" },
+      { it:"Avete una taglia più grande?", ar:"عندكم مقاس أكبر؟", tr:"أڤيتِه أونا تاليا پيو جرانده" },
+      { it:"Solo guardo, grazie", ar:"بتفرج بس، شكراً", tr:"سولو گواردو، جراتسيه" },
+      { it:"Vorrei questo", ar:"عايز ده", tr:"ڤورّي كويستو" }
+    ]},
+    { cat:"سفر ومواصلات", items:[
+      { it:"Dov'è la stazione?", ar:"فين المحطة؟", tr:"دوڤيه لا ستاتسيونِه" },
+      { it:"Un biglietto per Roma", ar:"تذكرة لروما", tr:"أون بيليتّو پر روما" },
+      { it:"A che ora parte il treno?", ar:"القطر بيقوم امتى؟", tr:"آ كِه أورا پارته إل ترينو" },
+      { it:"Quanto dista?", ar:"بعيد قد إيه؟", tr:"كوانتو ديستا" },
+      { it:"Posso avere una mappa?", ar:"ممكن خريطة؟", tr:"پوسّو أڤيرِه أونا ماپّا" },
+      { it:"Dov'è l'aeroporto?", ar:"فين المطار؟", tr:"دوڤيه لايروپورتو" },
+      { it:"Devo andare in centro", ar:"لازم أروح وسط البلد", tr:"ديڤو أندارِه إن تشينترو" }
+    ]},
+    { cat:"صحة وطوارئ", items:[
+      { it:"Mi sento male", ar:"حاسس إني تعبان", tr:"مي سينتو مالِه" },
+      { it:"Ho mal di testa", ar:"عندي صداع", tr:"أو مال دي تيستا" },
+      { it:"Chiamate un medico", ar:"نادوا دكتور", tr:"كياماتِه أون ميديكو" },
+      { it:"Dov'è la farmacia?", ar:"فين الصيدلية؟", tr:"دوڤيه لا فارماتشيا" },
+      { it:"Aiuto!", ar:"النجدة!", tr:"أيوتو" },
+      { it:"Ho bisogno di aiuto", ar:"محتاج مساعدة", tr:"أو بيزونيو دي أيوتو" }
+    ]},
+    { cat:"عبارات يومية", items:[
+      { it:"Buon appetito", ar:"بالهنا والشفا", tr:"بون أپِّتيتو" },
+      { it:"Buon viaggio", ar:"رحلة سعيدة", tr:"بون ڤياجّو" },
+      { it:"In bocca al lupo", ar:"بالتوفيق (دعاء إيطالي)", tr:"إن بوكّا آل لوپو" },
+      { it:"Auguri", ar:"كل سنة وأنت طيب", tr:"أوجوري" },
+      { it:"Che bello!", ar:"إيه الجمال ده!", tr:"كِه بيلّو" },
+      { it:"Non lo so", ar:"معرفش", tr:"نون لو سو" },
+      { it:"Adesso / Dopo", ar:"دلوقتي / بعدين", tr:"أدسّو / دوپو" },
+      { it:"Piano piano", ar:"بالراحة بالراحة", tr:"پيانو پيانو" }
+    ]}
+  ],
+
+  numbers: [
+    { title:"من 0 لـ 10", items:[
+      { n:"0", it:"zero", tr:"دزيرو" }, { n:"1", it:"uno", tr:"أونو" }, { n:"2", it:"due", tr:"دوِه" },
+      { n:"3", it:"tre", tr:"تريه" }, { n:"4", it:"quattro", tr:"كواتّرو" }, { n:"5", it:"cinque", tr:"تشينكوِه" },
+      { n:"6", it:"sei", tr:"ساي" }, { n:"7", it:"sette", tr:"سيتِّه" }, { n:"8", it:"otto", tr:"أوتّو" },
+      { n:"9", it:"nove", tr:"نوڤِه" }, { n:"10", it:"dieci", tr:"دياتشي" }
+    ]},
+    { title:"من 11 لـ 20", items:[
+      { n:"11", it:"undici", tr:"أونديتشي" }, { n:"12", it:"dodici", tr:"دوديتشي" },
+      { n:"13", it:"tredici", tr:"تريديتشي" }, { n:"14", it:"quattordici", tr:"كواتّورديتشي" },
+      { n:"15", it:"quindici", tr:"كوينديتشي" }, { n:"16", it:"sedici", tr:"سيديتشي" },
+      { n:"17", it:"diciassette", tr:"ديتشاسيتِّه" }, { n:"18", it:"diciotto", tr:"ديتشوتّو" },
+      { n:"19", it:"diciannove", tr:"ديتشانوڤِه" }, { n:"20", it:"venti", tr:"ڤينتي" }
+    ]},
+    { title:"العشرات", items:[
+      { n:"30", it:"trenta", tr:"ترينتا" }, { n:"40", it:"quaranta", tr:"كوارانتا" },
+      { n:"50", it:"cinquanta", tr:"تشينكوانتا" }, { n:"60", it:"sessanta", tr:"سيسّانتا" },
+      { n:"70", it:"settanta", tr:"سيتّانتا" }, { n:"80", it:"ottanta", tr:"أوتّانتا" },
+      { n:"90", it:"novanta", tr:"نوڤانتا" }
+    ]},
+    { title:"أرقام كبيرة", items:[
+      { n:"21", it:"ventuno", tr:"ڤينتونو" }, { n:"22", it:"ventidue", tr:"ڤينتيدوِه" },
+      { n:"100", it:"cento", tr:"تشينتو" }, { n:"101", it:"centouno", tr:"تشينتويونو" },
+      { n:"200", it:"duecento", tr:"دوِه تشينتو" }, { n:"1000", it:"mille", tr:"ميلِّه" }
+    ]}
+  ],
+
+  vocab: [
+    { id:"family", theme:"العيلة", icon:"👨‍👩‍👧", words:[
+      { it:"madre", ar:"أم", tr:"مادرِه" },{ it:"padre", ar:"أب", tr:"پادرِه" },{ it:"fratello", ar:"أخ", tr:"فراتيلّو" },
+      { it:"sorella", ar:"أخت", tr:"سوريلّا" },{ it:"figlio", ar:"ابن", tr:"فيليو" },{ it:"figlia", ar:"بنت", tr:"فيليا" },
+      { it:"nonno", ar:"جد", tr:"نونّو" },{ it:"nonna", ar:"جدة", tr:"نونّا" },{ it:"marito", ar:"جوز", tr:"ماريتو" },
+      { it:"moglie", ar:"مرات", tr:"موجليِه" },{ it:"zio", ar:"عم / خال", tr:"تسيو" },{ it:"zia", ar:"عمة / خالة", tr:"تسيا" },
+      { it:"cugino", ar:"ابن عم", tr:"كوجينو" },{ it:"genitori", ar:"الوالدين", tr:"جينيتوري" },{ it:"famiglia", ar:"عيلة", tr:"فاميليا" }
+    ]},
+    { id:"colors", theme:"الألوان", icon:"🎨", words:[
+      { it:"rosso", ar:"أحمر", tr:"روسّو" },{ it:"blu", ar:"أزرق", tr:"بلو" },{ it:"verde", ar:"أخضر", tr:"ڤيردِه" },
+      { it:"giallo", ar:"أصفر", tr:"جالّو" },{ it:"nero", ar:"أسود", tr:"نيرو" },{ it:"bianco", ar:"أبيض", tr:"بيانكو" },
+      { it:"arancione", ar:"برتقالي", tr:"أرانشونِه" },{ it:"viola", ar:"بنفسجي", tr:"ڤيولا" },{ it:"rosa", ar:"وردي", tr:"روزا" },
+      { it:"marrone", ar:"بني", tr:"مارّونِه" },{ it:"grigio", ar:"رمادي", tr:"جريجو" },{ it:"azzurro", ar:"سماوي", tr:"أتسّورّو" }
+    ]},
+    { id:"days", theme:"أيام الأسبوع", icon:"📅", words:[
+      { it:"lunedì", ar:"الاثنين", tr:"لونِدي" },{ it:"martedì", ar:"الثلاثاء", tr:"مارتِدي" },
+      { it:"mercoledì", ar:"الأربعاء", tr:"ميركولِدي" },{ it:"giovedì", ar:"الخميس", tr:"جيوڤِدي" },
+      { it:"venerdì", ar:"الجمعة", tr:"ڤينِردي" },{ it:"sabato", ar:"السبت", tr:"ساباتو" },
+      { it:"domenica", ar:"الأحد", tr:"دومينيكا" },{ it:"oggi", ar:"النهاردة", tr:"أوجّي" },
+      { it:"domani", ar:"بكرة", tr:"دوماني" },{ it:"ieri", ar:"إمبارح", tr:"ييري" }
+    ]},
+    { id:"months", theme:"الشهور والفصول", icon:"🗓️", words:[
+      { it:"gennaio", ar:"يناير", tr:"جينّايْو" },{ it:"febbraio", ar:"فبراير", tr:"فبّرايو" },
+      { it:"marzo", ar:"مارس", tr:"مارتسو" },{ it:"aprile", ar:"أبريل", tr:"أپريلِه" },
+      { it:"maggio", ar:"مايو", tr:"ماجّو" },{ it:"giugno", ar:"يونيو", tr:"جونيو" },
+      { it:"luglio", ar:"يوليو", tr:"لوليو" },{ it:"agosto", ar:"أغسطس", tr:"أجوستو" },
+      { it:"settembre", ar:"سبتمبر", tr:"سيتّمبري" },{ it:"ottobre", ar:"أكتوبر", tr:"أوتّوبري" },
+      { it:"novembre", ar:"نوفمبر", tr:"نوڤمبري" },{ it:"dicembre", ar:"ديسمبر", tr:"ديتشيمبري" },
+      { it:"primavera", ar:"الربيع", tr:"پريماڤيرا" },{ it:"estate", ar:"الصيف", tr:"إستاتِه" },
+      { it:"autunno", ar:"الخريف", tr:"أوتونّو" },{ it:"inverno", ar:"الشتاء", tr:"إنڤرنو" }
+    ]},
+    { id:"food", theme:"الأكل والشرب", icon:"🍝", words:[
+      { it:"pane", ar:"خبز", tr:"پانِه" },{ it:"acqua", ar:"مياه", tr:"أكّوا" },{ it:"latte", ar:"لبن", tr:"لاتِّه" },
+      { it:"caffè", ar:"قهوة", tr:"كافّيه" },{ it:"tè", ar:"شاي", tr:"تيه" },{ it:"vino", ar:"نبيذ", tr:"ڤينو" },
+      { it:"carne", ar:"لحمة", tr:"كارنِه" },{ it:"pesce", ar:"سمك", tr:"پيشِه" },{ it:"pollo", ar:"فراخ", tr:"پولّو" },
+      { it:"riso", ar:"رز", tr:"ريزو" },{ it:"pasta", ar:"مكرونة", tr:"پاستا" },{ it:"pizza", ar:"بيتزا", tr:"پيتسا" },
+      { it:"formaggio", ar:"جبنة", tr:"فورماجّو" },{ it:"frutta", ar:"فاكهة", tr:"فروتّا" },{ it:"verdura", ar:"خضار", tr:"ڤيردورا" },
+      { it:"uovo", ar:"بيضة", tr:"ووڤو" },{ it:"zucchero", ar:"سكر", tr:"تسوكّيرو" },{ it:"sale", ar:"ملح", tr:"سالِه" }
+    ]},
+    { id:"home", theme:"البيت", icon:"🏠", words:[
+      { it:"casa", ar:"بيت", tr:"كازا" },{ it:"stanza", ar:"أوضة", tr:"ستانزا" },{ it:"cucina", ar:"مطبخ", tr:"كوتشينا" },
+      { it:"bagno", ar:"حمام", tr:"بانيو" },{ it:"camera da letto", ar:"أوضة نوم", tr:"كاميرا دا ليتّو" },
+      { it:"porta", ar:"باب", tr:"پورتا" },{ it:"finestra", ar:"شباك", tr:"فينيسترا" },{ it:"tavolo", ar:"ترابيزة", tr:"تاڤولو" },
+      { it:"sedia", ar:"كرسي", tr:"سيديا" },{ it:"letto", ar:"سرير", tr:"ليتّو" },{ it:"chiave", ar:"مفتاح", tr:"كياڤِه" },
+      { it:"luce", ar:"نور", tr:"لوتشِه" }
+    ]},
+    { id:"body", theme:"الجسم", icon:"🧑", words:[
+      { it:"testa", ar:"راس", tr:"تيستا" },{ it:"occhio", ar:"عين", tr:"أوكّيو" },{ it:"orecchio", ar:"ودن", tr:"أوريكّيو" },
+      { it:"naso", ar:"مناخير", tr:"نازو" },{ it:"bocca", ar:"بق", tr:"بوكّا" },{ it:"dente", ar:"سن", tr:"دينتِه" },
+      { it:"mano", ar:"إيد", tr:"مانو" },{ it:"piede", ar:"رجل (قدم)", tr:"پيِدِه" },{ it:"braccio", ar:"دراع", tr:"براتشّو" },
+      { it:"gamba", ar:"ساق", tr:"جامبا" },{ it:"cuore", ar:"قلب", tr:"كوورِه" },{ it:"stomaco", ar:"معدة", tr:"ستوماكو" },
+      { it:"schiena", ar:"ضهر", tr:"سكيينا" }
+    ]},
+    { id:"clothes", theme:"اللبس", icon:"👕", words:[
+      { it:"camicia", ar:"قميص", tr:"كاميتشا" },{ it:"pantaloni", ar:"بنطلون", tr:"پانتالوني" },
+      { it:"scarpe", ar:"جزمة", tr:"سكارپِه" },{ it:"vestito", ar:"فستان", tr:"ڤيستيتو" },{ it:"giacca", ar:"جاكت", tr:"جاكّا" },
+      { it:"gonna", ar:"جيبة", tr:"جونّا" },{ it:"maglietta", ar:"تيشيرت", tr:"ماجليتّا" },{ it:"cappello", ar:"طاقية", tr:"كاپِّيلّو" },
+      { it:"calze", ar:"شرابات", tr:"كالتسِه" },{ it:"cintura", ar:"حزام", tr:"تشينتورا" },{ it:"borsa", ar:"شنطة", tr:"بورسا" }
+    ]},
+    { id:"animals", theme:"الحيوانات", icon:"🐈", words:[
+      { it:"cane", ar:"كلب", tr:"كانِه" },{ it:"gatto", ar:"قطة", tr:"جاتّو" },{ it:"cavallo", ar:"حصان", tr:"كاڤالّو" },
+      { it:"uccello", ar:"عصفور", tr:"أوتشيلّو" },{ it:"mucca", ar:"بقرة", tr:"موكّا" },{ it:"pecora", ar:"خروف", tr:"پيكورا" },
+      { it:"topo", ar:"فار", tr:"توپو" },{ it:"leone", ar:"أسد", tr:"ليونِه" },{ it:"elefante", ar:"فيل", tr:"إليفانتِه" },
+      { it:"gallina", ar:"فرخة", tr:"جالّينا" },{ it:"ape", ar:"نحلة", tr:"آپِه" }
+    ]},
+    { id:"verbs", theme:"أفعال شائعة", icon:"🏃", words:[
+      { it:"essere", ar:"يكون", tr:"إسّيرِه" },{ it:"avere", ar:"عنده / يملك", tr:"أڤيرِه" },{ it:"andare", ar:"يروح", tr:"أندارِه" },
+      { it:"venire", ar:"يجي", tr:"ڤينيرِه" },{ it:"fare", ar:"يعمل", tr:"فارِه" },{ it:"dire", ar:"يقول", tr:"ديرِه" },
+      { it:"vedere", ar:"يشوف", tr:"ڤيديرِه" },{ it:"mangiare", ar:"ياكل", tr:"مانجارِه" },{ it:"bere", ar:"يشرب", tr:"بيرِه" },
+      { it:"dormire", ar:"ينام", tr:"دورميرِه" },{ it:"lavorare", ar:"يشتغل", tr:"لاڤورارِه" },{ it:"studiare", ar:"يذاكر", tr:"ستوديارِه" },
+      { it:"parlare", ar:"يتكلم", tr:"پارلارِه" },{ it:"capire", ar:"يفهم", tr:"كاپيرِه" },{ it:"volere", ar:"يريد", tr:"ڤوليرِه" },
+      { it:"potere", ar:"يقدر", tr:"پوتيرِه" },{ it:"dovere", ar:"لازم / يجب", tr:"دوڤيرِه" },{ it:"sapere", ar:"يعرف", tr:"ساپيرِه" },
+      { it:"amare", ar:"يحب", tr:"أمارِه" },{ it:"comprare", ar:"يشتري", tr:"كومپرارِه" }
+    ]},
+    { id:"adj", theme:"صفات", icon:"✨", words:[
+      { it:"grande", ar:"كبير", tr:"جرانده" },{ it:"piccolo", ar:"صغير", tr:"پيكولو" },{ it:"buono", ar:"كويس / طيب", tr:"بونو" },
+      { it:"cattivo", ar:"وحش (طباع)", tr:"كاتّيڤو" },{ it:"bello", ar:"جميل", tr:"بيلّو" },{ it:"brutto", ar:"وحش (شكل)", tr:"بروتّو" },
+      { it:"nuovo", ar:"جديد", tr:"نووڤو" },{ it:"vecchio", ar:"قديم", tr:"ڤيكّيو" },{ it:"giovane", ar:"شاب", tr:"جيوڤانِه" },
+      { it:"caldo", ar:"سخن", tr:"كالدو" },{ it:"freddo", ar:"برد", tr:"فريدّو" },{ it:"facile", ar:"سهل", tr:"فاتشيلِه" },
+      { it:"difficile", ar:"صعب", tr:"ديفيتشيلِه" },{ it:"veloce", ar:"سريع", tr:"ڤيلوتشِه" },{ it:"lento", ar:"بطيء", tr:"لينتو" },
+      { it:"contento", ar:"مبسوط", tr:"كونتينتو" },{ it:"triste", ar:"زعلان", tr:"تريستِه" }
+    ]},
+    { id:"city", theme:"المدينة والأماكن", icon:"🏙️", words:[
+      { it:"città", ar:"مدينة", tr:"تشيتّà" },{ it:"strada", ar:"شارع", tr:"سترادا" },{ it:"piazza", ar:"ميدان", tr:"پياتسّا" },
+      { it:"negozio", ar:"محل", tr:"نيجوتسيو" },{ it:"mercato", ar:"سوق", tr:"ميركاتو" },{ it:"banca", ar:"بنك", tr:"بانكا" },
+      { it:"ospedale", ar:"مستشفى", tr:"أوسپيدالِه" },{ it:"scuola", ar:"مدرسة", tr:"سكوولا" },{ it:"chiesa", ar:"كنيسة", tr:"كييزا" },
+      { it:"museo", ar:"متحف", tr:"موزيو" },{ it:"parco", ar:"حديقة عامة", tr:"پاركو" },{ it:"stazione", ar:"محطة", tr:"ستاتسيونِه" },
+      { it:"aeroporto", ar:"مطار", tr:"أيروپورتو" }
+    ]},
+    { id:"weather", theme:"الطقس", icon:"☀️", words:[
+      { it:"sole", ar:"شمس", tr:"سولِه" },{ it:"pioggia", ar:"مطر", tr:"پيوجّا" },{ it:"neve", ar:"تلج", tr:"نيڤِه" },
+      { it:"vento", ar:"ريح", tr:"ڤينتو" },{ it:"nuvola", ar:"سحابة", tr:"نوڤولا" },{ it:"temporale", ar:"عاصفة", tr:"تيمپورالِه" },
+      { it:"nebbia", ar:"شبورة", tr:"نيبّيا" },{ it:"cielo", ar:"سما", tr:"تشيلو" }
+    ]},
+    { id:"jobs", theme:"المهن", icon:"👷", words:[
+      { it:"insegnante", ar:"مدرس", tr:"إنسينيانتِه" },{ it:"medico", ar:"دكتور", tr:"ميديكو" },{ it:"ingegnere", ar:"مهندس", tr:"إنجينيرِه" },
+      { it:"avvocato", ar:"محامي", tr:"أڤّوكاتو" },{ it:"studente", ar:"طالب", tr:"ستودينتِه" },{ it:"operaio", ar:"عامل", tr:"أورّايْو" },
+      { it:"cuoco", ar:"طباخ", tr:"كووكو" },{ it:"cameriere", ar:"جرسون", tr:"كاميريرِه" },{ it:"autista", ar:"سواق", tr:"أوتيستا" },
+      { it:"poliziotto", ar:"شرطي", tr:"پوليتسوتّو" },{ it:"contadino", ar:"فلاح", tr:"كونتادينو" },{ it:"giornalista", ar:"صحفي", tr:"جورناليستا" }
+    ]},
+    { id:"time", theme:"الوقت والتعبيرات", icon:"⏰", words:[
+      { it:"adesso", ar:"دلوقتي", tr:"أدسّو" },{ it:"mattina", ar:"صباح", tr:"ماتّينا" },{ it:"pomeriggio", ar:"بعد الضهر", tr:"پوميريجّو" },
+      { it:"sera", ar:"مسا", tr:"سيرا" },{ it:"notte", ar:"ليل", tr:"نوتِّه" },{ it:"ora", ar:"ساعة (وقت)", tr:"أورا" },
+      { it:"minuto", ar:"دقيقة", tr:"مينوتو" },{ it:"sempre", ar:"دايماً", tr:"سيمپري" },{ it:"mai", ar:"أبداً", tr:"ماي" },
+      { it:"presto", ar:"بدري", tr:"پريستو" },{ it:"tardi", ar:"متأخر", tr:"تاردي" }
+    ]},
+    { id:"questions", theme:"كلمات السؤال", icon:"❓", words:[
+      { it:"chi", ar:"مين", tr:"كي" },{ it:"che", ar:"إيه", tr:"كِه" },{ it:"dove", ar:"فين", tr:"دوڤِه" },
+      { it:"quando", ar:"امتى", tr:"كواندو" },{ it:"perché", ar:"ليه", tr:"پيركِه" },{ it:"come", ar:"إزاي", tr:"كومِه" },
+      { it:"quanto", ar:"قد إيه / بكام", tr:"كوانتو" },{ it:"quale", ar:"أنهي", tr:"كوالِه" }
+    ]}
+  ]
+};
+
+if (typeof window !== "undefined") { window.ITALIANO = ITALIANO; }
+
+/* ================= المستويات: A2 ================= */
+ITALIANO.levels = [
+  { id:"A1", name:"مبتدئ", desc:"الحروف والنطق، عبارات، أرقام ومفردات أولى" },
+  { id:"A2", name:"أساسي", desc:"جمل كاملة، حوارات، تصريف أفعال وقواعد" },
+  { id:"B1", name:"متوسط", desc:"قراءة أطول، أزمنة أعلى وقواعد أعمق" }
+];
+
+ITALIANO.dialogues = [
+  { id:"d-bar", level:"A2", title:"في البار", titleIt:"Al bar", lines:[
+    { who:"النادل", it:"Buongiorno, cosa desidera?", ar:"صباح الخير، تحب إيه؟" },
+    { who:"الزبون", it:"Vorrei un cappuccino e un cornetto, per favore.", ar:"عايز كابتشينو وكرواسان لو سمحت." },
+    { who:"النادل", it:"Subito. Lo prende qui o da portare?", ar:"حالاً. هتشربه هنا ولا تيك أواي؟" },
+    { who:"الزبون", it:"Qui, grazie. Quanto costa?", ar:"هنا، شكراً. بكام؟" },
+    { who:"النادل", it:"Sono tre euro e cinquanta.", ar:"تلات يورو وخمسين." },
+    { who:"الزبون", it:"Ecco a Lei. Tenga il resto.", ar:"اتفضل. خلّي الباقي." },
+    { who:"النادل", it:"Grazie mille! Buona giornata.", ar:"شكراً جزيلاً! يوم سعيد." }
+  ]},
+  { id:"d-hotel", level:"A2", title:"في الفندق", titleIt:"In albergo", lines:[
+    { who:"الاستقبال", it:"Buonasera, ha una prenotazione?", ar:"مساء الخير، عندك حجز؟" },
+    { who:"الضيف", it:"Sì, a nome Hassan, per due notti.", ar:"أيوه، باسم حسن، لمدة ليلتين." },
+    { who:"الاستقبال", it:"Camera singola o doppia?", ar:"أوضة فردية ولا مزدوجة؟" },
+    { who:"الضيف", it:"Doppia con bagno, se possibile.", ar:"مزدوجة بحمام لو ممكن." },
+    { who:"الاستقبال", it:"Perfetto, camera 204, al secondo piano. La colazione è inclusa.", ar:"تمام، أوضة 204، في الدور التاني. الفطار شامل." },
+    { who:"الضيف", it:"A che ora è la colazione?", ar:"الفطار الساعة كام؟" },
+    { who:"الاستقبال", it:"Dalle sette alle dieci. Ecco la chiave.", ar:"من سبعة لعشرة. اتفضل المفتاح." }
+  ]},
+  { id:"d-medico", level:"A2", title:"عند الدكتور", titleIt:"Dal medico", lines:[
+    { who:"الدكتور", it:"Buongiorno, come si sente?", ar:"صباح الخير، حاسس بإيه؟" },
+    { who:"المريض", it:"Ho mal di gola e la febbre da due giorni.", ar:"عندي التهاب في الزور وسخونية من يومين." },
+    { who:"الدكتور", it:"Ha preso qualche medicina?", ar:"خدت أي دوا؟" },
+    { who:"المريض", it:"Solo un po' di tè caldo con il miele.", ar:"شاي سخن بعسل وبس." },
+    { who:"الدكتور", it:"Non è niente di grave, ma deve riposare. Le prescrivo uno sciroppo.", ar:"مفيش حاجة خطيرة، بس لازم ترتاح. هكتبلك شراب." },
+    { who:"المريض", it:"Devo prendere le medicine prima o dopo i pasti?", ar:"آخد الدوا قبل الأكل ولا بعده؟" },
+    { who:"الدكتور", it:"Dopo i pasti, due volte al giorno.", ar:"بعد الأكل، مرتين في اليوم." }
+  ]},
+  { id:"d-strada", level:"A2", title:"تسأل عن الطريق", titleIt:"Chiedere indicazioni", lines:[
+    { who:"السائح", it:"Scusi, come arrivo alla stazione?", ar:"لو سمحت، أوصل للمحطة إزاي؟" },
+    { who:"المارّ", it:"Vada dritto, poi giri a destra al semaforo.", ar:"امشي على طول، وبعدين خد يمين عند الإشارة." },
+    { who:"السائح", it:"È lontano?", ar:"بعيد؟" },
+    { who:"المارّ", it:"No, dieci minuti a piedi, più o meno.", ar:"لأ، عشر دقايق مشي تقريباً." },
+    { who:"السائح", it:"Posso prendere l'autobus?", ar:"ممكن أركب أتوبيس؟" },
+    { who:"المارّ", it:"Sì, il numero cinque, ma oggi c'è molto traffico.", ar:"أيوه، رقم خمسة، بس النهاردة الزحمة كتير." },
+    { who:"السائح", it:"Grazie mille, molto gentile.", ar:"شكراً جزيلاً، لطيف أوي." }
+  ]}
+];
+
+ITALIANO.grammar = [
+  { id:"g-art-det", level:"A2", title:"أدوات التعريف (il, lo, la, i, gli, le)", body:"المفرد: il للمذكر العادي، lo قبل s+ساكن أو z أو ps، la للمؤنث، و l' قبل حرف متحرك. الجمع: i، gli، le.",
+    ex:[
+      { it:"il libro", ar:"الكتاب" },{ it:"lo studente", ar:"الطالب" },{ it:"la casa", ar:"البيت" },
+      { it:"l'amico", ar:"الصاحب" },{ it:"i libri", ar:"الكتب" },{ it:"gli studenti", ar:"الطلبة" },{ it:"le case", ar:"البيوت" }
+    ]},
+  { id:"g-art-ind", level:"A2", title:"أدوات النكرة (un, uno, una, un')", body:"un قبل المذكر العادي، uno قبل s+ساكن و z و ps، una للمؤنث، و un' قبل المؤنث اللي بيبدأ بحرف متحرك.",
+    ex:[{ it:"un libro", ar:"كتاب" },{ it:"uno studente", ar:"طالب" },{ it:"una casa", ar:"بيت" },{ it:"un'amica", ar:"صاحبة" }] },
+  { id:"g-prep", level:"A2", title:"حروف الجر: البسيطة والمركبة", body:"di, a, da, in, con, su, per, tra. مع أداة التعريف بيتحولوا: di+il=del، a+la=alla، in+il=nel، su+la=sulla.",
+    ex:[{ it:"Vado a scuola.", ar:"بروح المدرسة." },{ it:"Vado alla stazione.", ar:"بروح المحطة." },{ it:"Il libro è sul tavolo.", ar:"الكتاب على الترابيزة." },{ it:"Parlo con il mio amico.", ar:"بتكلم مع صاحبي." }] },
+  { id:"g-poss", level:"A2", title:"ضمائر الملكية (mio, tuo, suo...)", body:"بيتفقوا مع الاسم في النوع والعدد: mio/mia/miei/mie. مع أفراد العيلة المفرد بنشيل الأداة: mia madre، mio fratello — ما عدا loro.",
+    ex:[{ it:"mio padre", ar:"أبويا" },{ it:"mia sorella", ar:"أختي" },{ it:"i miei amici", ar:"أصحابي" },{ it:"la loro casa", ar:"بيتهم" }] },
+  { id:"g-rifl", level:"A2", title:"الأفعال الانعكاسية (verbi riflessivi)", body:"الفعل بيرجع على الفاعل: mi, ti, si, ci, vi, si + الفعل. زي alzarsi (يقوم من النوم) و lavarsi (يغسل).",
+    ex:[{ it:"Mi sveglio alle sette.", ar:"بصحى الساعة سبعة." },{ it:"Ti alzi presto?", ar:"بتقوم بدري؟" },{ it:"Si lava le mani.", ar:"بيغسل إيديه." },{ it:"Ci vediamo domani.", ar:"نتقابل بكرة." }] },
+  { id:"g-passato", level:"A2", title:"الماضي القريب (passato prossimo)", body:"avere أو essere + اسم المفعول. الأفعال الحركية (andare, venire, partire) بتاخد essere والاسم بيتطابق: sono andato / sono andata. الباقي بياخد avere.",
+    ex:[{ it:"Ho mangiato una pizza.", ar:"أكلت بيتزا." },{ it:"Sono andato al mare.", ar:"رحت البحر." },{ it:"Siamo partiti ieri.", ar:"سافرنا إمبارح." },{ it:"Hai visto il film?", ar:"شفت الفيلم؟" }] }
+];
+
+ITALIANO.conj = [
+  { level:"A2", verb:"essere", ar:"يكون", tenses:[
+    { name:"المضارع (presente)", forms:[["io","sono"],["tu","sei"],["lui/lei","è"],["noi","siamo"],["voi","siete"],["loro","sono"]] },
+    { name:"الماضي القريب (passato prossimo)", forms:[["io","sono stato/a"],["tu","sei stato/a"],["lui/lei","è stato/a"],["noi","siamo stati/e"],["voi","siete stati/e"],["loro","sono stati/e"]] }
+  ]},
+  { level:"A2", verb:"avere", ar:"يملك / عنده", tenses:[
+    { name:"المضارع (presente)", forms:[["io","ho"],["tu","hai"],["lui/lei","ha"],["noi","abbiamo"],["voi","avete"],["loro","hanno"]] },
+    { name:"الماضي القريب (passato prossimo)", forms:[["io","ho avuto"],["tu","hai avuto"],["lui/lei","ha avuto"],["noi","abbiamo avuto"],["voi","avete avuto"],["loro","hanno avuto"]] }
+  ]},
+  { level:"A2", verb:"andare", ar:"يروح", tenses:[
+    { name:"المضارع (presente)", forms:[["io","vado"],["tu","vai"],["lui/lei","va"],["noi","andiamo"],["voi","andate"],["loro","vanno"]] },
+    { name:"الماضي القريب (passato prossimo)", forms:[["io","sono andato/a"],["tu","sei andato/a"],["lui/lei","è andato/a"],["noi","siamo andati/e"],["voi","siete andati/e"],["loro","sono andati/e"]] }
+  ]},
+  { level:"A2", verb:"fare", ar:"يعمل", tenses:[
+    { name:"المضارع (presente)", forms:[["io","faccio"],["tu","fai"],["lui/lei","fa"],["noi","facciamo"],["voi","fate"],["loro","fanno"]] },
+    { name:"الماضي القريب (passato prossimo)", forms:[["io","ho fatto"],["tu","hai fatto"],["lui/lei","ha fatto"],["noi","abbiamo fatto"],["voi","avete fatto"],["loro","hanno fatto"]] }
+  ]},
+  { level:"A2", verb:"parlare", ar:"يتكلم (فعل منتظم)", tenses:[
+    { name:"المضارع (presente)", forms:[["io","parlo"],["tu","parli"],["lui/lei","parla"],["noi","parliamo"],["voi","parlate"],["loro","parlano"]] },
+    { name:"الماضي القريب (passato prossimo)", forms:[["io","ho parlato"],["tu","hai parlato"],["lui/lei","ha parlato"],["noi","abbiamo parlato"],["voi","avete parlato"],["loro","hanno parlato"]] }
+  ]}
+];
+
+ITALIANO.readings = [
+  { id:"r-roma", level:"A2", title:"يوم في روما", titleIt:"Una giornata a Roma",
+    it:["Mi chiamo Luca e abito a Roma. La mattina mi sveglio alle sette e faccio colazione al bar sotto casa: un cappuccino e un cornetto. Poi prendo l'autobus per andare al lavoro. Lavoro in un ufficio vicino al Colosseo. A pranzo mangio un panino con i colleghi. La sera torno a casa, cucino la pasta e guardo un film. Il sabato vado allo stadio con mio fratello."],
+    ar:["اسمي لوكا وساكن في روما. الصبح بصحى الساعة سبعة وبفطر في البار اللي تحت البيت: كابتشينو وكرواسان. بعدين بركب الأتوبيس عشان أروح الشغل. بشتغل في مكتب جنب الكولوسيوم. بالضهر بكل ساندويتش مع زمايلي. بالليل برجع البيت وأطبخ مكرونة وأتفرج على فيلم. يوم السبت بروح الاستاد مع أخويا."],
+    qs:[
+      { q:"فين بيفطر لوكا؟", opts:["في البيت","في بار تحت البيت","في المكتب","في الاستاد"], a:1 },
+      { q:"بيروح الشغل إزاي؟", opts:["بالمترو","مشي","بالأتوبيس","بالعربية"], a:2 },
+      { q:"بيعمل إيه يوم السبت؟", opts:["بيشتغل","بيروح الاستاد","بيطبخ","بيسافر"], a:1 }
+    ]},
+  { id:"r-sara", level:"A2", title:"شغل سارة", titleIt:"Il lavoro di Sara",
+    it:["Sara è egiziana e vive a Milano da tre anni. Lavora in un negozio di vestiti in centro. Si alza alle sei perché il negozio apre alle nove e lei deve preparare tutto. Parla italiano, inglese e arabo. I clienti dicono che è molto gentile. Nel tempo libero studia design e va in palestra. Il suo sogno è aprire un negozio suo."],
+    ar:["سارة مصرية وعايشة في ميلانو من تلات سنين. بتشتغل في محل هدوم في وسط البلد. بتصحى الساعة ستة لأن المحل بيفتح تسعة وهي لازم تجهز كل حاجة. بتتكلم إيطالي وإنجليزي وعربي. الزباين بيقولوا إنها لطيفة جداً. في وقت فراغها بتدرس ديزاين وبتروح الجيم. حلمها تفتح محل بتاعها."],
+    qs:[
+      { q:"سارة عايشة في ميلانو من إمتى؟", opts:["من سنة","من سنتين","من تلات سنين","من خمس سنين"], a:2 },
+      { q:"بتصحى بدري ليه؟", opts:["لأن المحل بعيد","لأن عليها تجهز المحل","لأنها بتدرس","لأنها بتروح الجيم"], a:1 },
+      { q:"إيه حلمها؟", opts:["تفتح محل بتاعها","تسافر","تشتغل في بنك","تسيب ميلانو"], a:0 }
+    ]},
+  { id:"r-mare", level:"A2", title:"يوم على البحر", titleIt:"Una gita al mare",
+    it:["Domenica scorsa siamo andati al mare con gli amici. Ci siamo alzati presto e abbiamo preso il treno alle sette. Il viaggio è durato un'ora. In spiaggia abbiamo nuotato, giocato a pallone e mangiato un panino. Il pomeriggio il tempo è cambiato e ha iniziato a piovere, così siamo tornati a casa prima. Non importa: ci siamo divertiti lo stesso."],
+    ar:["الأحد اللي فات رحنا البحر مع أصحابنا. صحينا بدري وخدنا القطر الساعة سبعة. الرحلة خدت ساعة. على الشط عومنا ولعبنا كورة وأكلنا ساندويتش. بعد الضهر الجو اتغير وبدأت تمطر، فرجعنا البيت بدري. مش مهم: اتسلينا برضه."],
+    qs:[
+      { q:"رحنا البحر إمتى؟", opts:["السبت","الأحد","الاثنين","الجمعة"], a:1 },
+      { q:"ركبوا إيه؟", opts:["العربية","القطر","الأتوبيس","الطيارة"], a:1 },
+      { q:"رجعوا بدري ليه؟", opts:["الجو وحش وبدأت تمطر","كانوا تعبانين","فاتهم القطر","الاكل خلص"], a:0 }
+    ]}
+];
+
+ITALIANO.drills = {
+  A2: [
+    { type:"gap", q:"Vado ___ stazione a piedi.", opts:["alla","al","ai","alle"], a:0, note:"stazione مؤنث مفرد → alla" },
+    { type:"gap", q:"Il libro è ___ tavolo.", opts:["sul","sulla","nel","al"], a:0, note:"su + il = sul" },
+    { type:"gap", q:"Ho bisogno ___ aiuto.", opts:["di","da","a","per"], a:0, note:"ho bisogno di = محتاج" },
+    { type:"gap", q:"Mia sorella ___ a Roma.", opts:["abita","abitano","abito","abitate"], a:0, note:"هي → abita" },
+    { type:"gap", q:"Ieri ___ andato al cinema.", opts:["sono","ho","è","sei"], a:0, note:"andare بياخد essere، والفاعل أنا" },
+    { type:"gap", q:"Noi ___ una bella casa.", opts:["abbiamo","avete","hanno","ha"], a:0, note:"noi → abbiamo" },
+    { type:"gap", q:"___ studente è egiziano.", opts:["Lo","Il","La","L'"], a:0, note:"قبل s+ساكن نستخدم lo" },
+    { type:"gap", q:"Voglio ___ caffè.", opts:["un","uno","una","un'"], a:0, note:"caffè مذكر عادي → un" },
+    { type:"gap", q:"Il negozio apre ___ nove.", opts:["alle","alla","al","ai"], a:0, note:"الساعات: alle nove" },
+    { type:"gap", q:"Parlo italiano ___ due anni.", opts:["da","per","in","a"], a:0, note:"da + مدة = من" },
+    { type:"verb", q:"(io) ___ italiano ogni giorno. (parlare)", opts:["parlo","parli","parla","parliamo"], a:0 },
+    { type:"verb", q:"(tu) ___ stanco oggi? (essere)", opts:["sei","sono","è","siete"], a:0 },
+    { type:"verb", q:"(noi) ___ fame. (avere)", opts:["abbiamo","avete","hanno","ho"], a:0 },
+    { type:"verb", q:"(loro) ___ al mare ogni estate. (andare)", opts:["vanno","va","andate","andiamo"], a:0 },
+    { type:"verb", q:"(io) ___ colazione alle sette. (fare)", opts:["faccio","fai","fa","facciamo"], a:0 },
+    { type:"verb", q:"Ieri (noi) ___ la pizza. (mangiare)", opts:["abbiamo mangiato","abbiamo mangiare","siamo mangiati","mangiamo"], a:0 },
+    { type:"verb", q:"Ieri (lei) ___ a scuola. (andare)", opts:["è andata","ha andato","è andato","sono andata"], a:0 },
+    { type:"verb", q:"(voi) ___ italiani? (essere)", opts:["siete","sono","siamo","sei"], a:0 },
+    { type:"order", q:"رتب الجملة", words:["Vorrei","un","caffè","per","favore"], answer:"Vorrei un caffè per favore", ar:"عايز قهوة لو سمحت" },
+    { type:"order", q:"رتب الجملة", words:["Quanto","costa","questo","cappello"], answer:"Quanto costa questo cappello", ar:"القبعة دي بكام؟" },
+    { type:"order", q:"رتب الجملة", words:["Io","vado","al","lavoro","in","autobus"], answer:"Io vado al lavoro in autobus", ar:"بروح الشغل بالأتوبيس" },
+    { type:"order", q:"رتب الجملة", words:["Lei","si","alza","alle","sette"], answer:"Lei si alza alle sette", ar:"هي بتصحى الساعة سبعة" },
+    { type:"order", q:"رتب الجملة", words:["Ieri","abbiamo","mangiato","una","pizza"], answer:"Ieri abbiamo mangiato una pizza", ar:"إمبارح أكلنا بيتزا" },
+    { type:"order", q:"رتب الجملة", words:["Noi","siamo","andati","al","mare","domenica"], answer:"Noi siamo andati al mare domenica", ar:"رحنا البحر يوم الأحد" }
+  ]
+};
+
+/* ================= المستويات: B1 ================= */
+ITALIANO.dialogues = ITALIANO.dialogues.concat([
+  { id:"d-lavoro", level:"B1", title:"مقابلة عمل", titleIt:"Colloquio di lavoro", lines:[
+    { who:"المدير", it:"Buongiorno, si accomodi. Mi parli un po' di lei.", ar:"صباح الخير، اتفضل اقعد. كلمني شوية عن نفسك." },
+    { who:"المتقدم", it:"Ho studiato ingegneria al Cairo e lavoro da tre anni in un'azienda di costruzioni.", ar:"درست هندسة في القاهرة وبشتغل من تلات سنين في شركة مقاولات." },
+    { who:"المدير", it:"Perché vuole lavorare con noi?", ar:"ليه عايز تشتغل معانا؟" },
+    { who:"المتقدم", it:"Perché la vostra azienda lavora in Europa e vorrei crescere professionalmente.", ar:"لأن شركتكم بتشتغل في أوروبا وأنا عايز أتطور مهنياً." },
+    { who:"المدير", it:"Quali lingue parla?", ar:"بتتكلم أنهي لغات؟" },
+    { who:"المتقدم", it:"Parlo arabo, inglese e un po' di italiano. Sto studiando ogni giorno.", ar:"بتكلم عربي وإنجليزي وشوية إيطالي. بذاكر كل يوم." },
+    { who:"المدير", it:"Bene. Le faremo sapere entro venerdì.", ar:"كويس. هنبلغك قبل الجمعة." }
+  ]},
+  { id:"d-reclamo", level:"B1", title:"شكوى في الفندق", titleIt:"Un reclamo in albergo", lines:[
+    { who:"الضيف", it:"Buonasera, c'è un problema con la camera.", ar:"مساء الخير، فيه مشكلة في الأوضة." },
+    { who:"الاستقبال", it:"Mi dispiace, che cosa è successo?", ar:"أنا آسف، إيه اللي حصل؟" },
+    { who:"الضيف", it:"L'aria condizionata non funziona e il bagno è sporco.", ar:"التكييف مش شغال والحمام مش نضيف." },
+    { who:"الاستقبال", it:"Mi scusi. Mando subito qualcuno a controllare.", ar:"أنا آسف. هبعت حد حالاً يبص." },
+    { who:"الضيف", it:"Preferirei cambiare camera, se è possibile.", ar:"كنت أفضّل أغيّر الأوضة لو ممكن." },
+    { who:"الاستقبال", it:"Certo, le do la 312: è più grande e più tranquilla.", ar:"أكيد، هديك 312: أكبر وأهدى." },
+    { who:"الضيف", it:"La ringrazio. Spero che questa volta vada bene.", ar:"شكراً. أتمنى المرة دي تبقى كويسة." }
+  ]},
+  { id:"d-futuro", level:"B1", title:"خطط المستقبل", titleIt:"Piani per il futuro", lines:[
+    { who:"صاحب", it:"Cosa farai dopo la laurea?", ar:"هتعمل إيه بعد التخرج؟" },
+    { who:"التاني", it:"Se trovo un buon lavoro, resterò al Cairo; altrimenti vorrei andare in Italia.", ar:"لو لقيت شغل كويس هفضل في القاهرة؛ وإلا كنت عايز أروح إيطاليا." },
+    { who:"صاحب", it:"E la tua ragazza? Viene con te?", ar:"وخطيبتك؟ هتيجي معاك؟" },
+    { who:"التاني", it:"Spero di sì. Stiamo cercando una soluzione insieme.", ar:"أتمنى. إحنا بندور على حل مع بعض." },
+    { who:"صاحب", it:"In bocca al lupo! Quando parti?", ar:"بالتوفيق! هتسافر امتى؟" },
+    { who:"التاني", it:"Non lo so ancora. Dipende dal lavoro.", ar:"لسه معرفش. بيعتمد على الشغل." }
+  ]}
+]);
+
+ITALIANO.grammar = ITALIANO.grammar.concat([
+  { id:"g-futuro", level:"B1", title:"المستقبل البسيط (futuro semplice)", body:"بنضيف للنهاية: -ò, -ai, -à, -emo, -ete, -anno. أفعال كتير بتشيل حرف المتحرك: avere → avrò، potere → potrò، essere → sarò.",
+    ex:[{ it:"Domani parlerò con il capo.", ar:"بكرة هتكلم مع المدير." },{ it:"Sarò a casa alle otto.", ar:"هكون في البيت الساعة تمانية." },{ it:"Loro arriveranno tardi.", ar:"هيوصلوا متأخر." },{ it:"Che cosa farai?", ar:"هتعمل إيه؟" }] },
+  { id:"g-cond", level:"B1", title:"الشرط (condizionale)", body:"بيستخدم للطلب المؤدب والافتراض: vorrei (كنت عايز)، potrei (كنت أقدر)، dovrei (المفروض). النهايات: -rei, -resti, -rebbe, -remmo, -reste, -rebbero.",
+    ex:[{ it:"Vorrei un bicchiere d'acqua.", ar:"كنت عايز كوباية مياه." },{ it:"Potresti aiutarmi?", ar:"ممكن تساعدني؟" },{ it:"Dovrei studiare di più.", ar:"المفروض أذاكر أكتر." },{ it:"Al posto tuo, partirei subito.", ar:"لو مكانك كنت سافرت حالاً." }] },
+  { id:"g-cong", level:"B1", title:"الكونجيونتيفو المضارع (congiuntivo presente)", body:"بعد penso che, spero che, è importante che، والرأي والمشاعر. النهايات: -i, -i, -i, -iamo, -iate, -ino. essere → sia، avere → abbia.",
+    ex:[{ it:"Penso che sia vero.", ar:"أظن إنه صح." },{ it:"Spero che vada bene.", ar:"أتمنى إنه يبقى كويس." },{ it:"È importante che tu studi.", ar:"مهم إنك تذاكر." },{ it:"Non credo che abbiano tempo.", ar:"مش مصدق إن عندهم وقت." }] },
+  { id:"g-imperfetto", level:"B1", title:"الماضي الناقص مقابل الماضي القريب", body:"الماضي الناقص (imperfetto) للوصف والعادة: da bambino giocavo. الماضي القريب للحدث اللي خلص: ieri ho giocato. غالباً بيجوا مع بعض: mentre studiavo, è arrivato Ahmed.",
+    ex:[{ it:"Da piccolo andavo al mare ogni estate.", ar:"وأنا صغير كنت بروح البحر كل صيف." },{ it:"Mentre cucinavo, è arrivato mio fratello.", ar:"وأنا بطبع، وصل أخويا." },{ it:"Ieri ho lavorato fino a tardi.", ar:"إمبارح اشتغلت لوقت متأخر." }] },
+  { id:"g-pronomi", level:"B1", title:"الضمائر المباشرة وغير المباشرة", body:"مباشرة (مفعول به): lo, la, li, le. غير مباشرة (لمين): mi, ti, gli, le, ci, vi. بتيجي قبل الفعل: lo vedo، gli parlo.",
+    ex:[{ it:"Il libro? L'ho già letto.", ar:"الكتاب؟ قرأته خلاص." },{ it:"Le scarpe? Le compro domani.", ar:"الجزمة؟ هشتريها بكرة." },{ it:"Gli ho detto la verità.", ar:"قلتله الحقيقة." },{ it:"Mi puoi chiamare?", ar:"ممكن تكلمني؟" }] },
+  { id:"g-neci", level:"B1", title:"ne و ci", body:"ne = منها/منه (كمية أو جزء): Quanti caffè bevi? Ne bevo due. ci = فيها/هناك أو عليها: Vai a Roma? Ci vado domani.",
+    ex:[{ it:"Vuoi del pane? Sì, ne voglio un po'.", ar:"عايز عيش؟ أيوه، عايز شوية." },{ it:"Quanti fratelli hai? Ne ho due.", ar:"عندك كام أخ؟ عندي اتنين." },{ it:"Pensi ancora a lei? Sì, ci penso sempre.", ar:"لسه بتفكر فيها؟ أيوه، بفكر دايماً." }] }
+]);
+
+ITALIANO.conj = ITALIANO.conj.concat([
+  { level:"B1", verb:"volere", ar:"يريد", tenses:[
+    { name:"المضارع (presente)", forms:[["io","voglio"],["tu","vuoi"],["lui/lei","vuole"],["noi","vogliamo"],["voi","volete"],["loro","vogliono"]] },
+    { name:"الماضي القريب (passato prossimo)", forms:[["io","ho voluto"],["tu","hai voluto"],["lui/lei","ha voluto"],["noi","abbiamo voluto"],["voi","avete voluto"],["loro","hanno voluto"]] }
+  ]},
+  { level:"B1", verb:"potere", ar:"يقدر", tenses:[
+    { name:"المضارع (presente)", forms:[["io","posso"],["tu","puoi"],["lui/lei","può"],["noi","possiamo"],["voi","potete"],["loro","possono"]] },
+    { name:"الماضي القريب (passato prossimo)", forms:[["io","ho potuto"],["tu","hai potuto"],["lui/lei","ha potuto"],["noi","abbiamo potuto"],["voi","avete potuto"],["loro","hanno potuto"]] }
+  ]},
+  { level:"B1", verb:"dovere", ar:"لازم / يجب", tenses:[
+    { name:"المضارع (presente)", forms:[["io","devo"],["tu","devi"],["lui/lei","deve"],["noi","dobbiamo"],["voi","dovete"],["loro","devono"]] },
+    { name:"الماضي القريب (passato prossimo)", forms:[["io","ho dovuto"],["tu","hai dovuto"],["lui/lei","ha dovuto"],["noi","abbiamo dovuto"],["voi","avete dovuto"],["loro","hanno dovuto"]] }
+  ]},
+  { level:"B1", verb:"dire", ar:"يقول", tenses:[
+    { name:"المضارع (presente)", forms:[["io","dico"],["tu","dici"],["lui/lei","dice"],["noi","diciamo"],["voi","dite"],["loro","dicono"]] },
+    { name:"الماضي القريب (passato prossimo)", forms:[["io","ho detto"],["tu","hai detto"],["lui/lei","ha detto"],["noi","abbiamo detto"],["voi","avete detto"],["loro","hanno detto"]] }
+  ]},
+  { level:"B1", verb:"stare", ar:"يكون / يفضل", tenses:[
+    { name:"المضارع (presente)", forms:[["io","sto"],["tu","stai"],["lui/lei","sta"],["noi","stiamo"],["voi","state"],["loro","stanno"]] },
+    { name:"الماضي القريب (passato prossimo)", forms:[["io","sono stato/a"],["tu","sei stato/a"],["lui/lei","è stato/a"],["noi","siamo stati/e"],["voi","siete stati/e"],["loro","sono stati/e"]] }
+  ]}
+]);
+
+ITALIANO.readings = ITALIANO.readings.concat([
+  { id:"r-torino", level:"B1", title:"عايش في إيطاليا كأجنبي", titleIt:"Vivere in Italia da straniero",
+    it:["Ahmed è arrivato a Torino cinque anni fa. All'inizio era difficile: non conosceva nessuno e parlava poco italiano. Ha lavorato come cameriere, poi ha frequentato un corso di formazione e adesso lavora come tecnico in una fabbrica.","Secondo lui la cosa più importante è stata la costanza: studiava la sera dopo il lavoro e guardava film italiani con i sottotitoli. Oggi ha molti amici italiani e dice che si sente parte della città, anche se gli manca la famiglia."],
+    ar:["أحمد وصل تورينو من خمس سنين. في الأول كان صعب: مكنش يعرف حد وبيتكلم إيطالي قليل. اشتغل جرسون، وبعدين خد كورس تدريب، ودلوقتي بيشتغل فني في مصنع.","من وجهة نظره أهم حاجة كانت الاستمرارية: كان بيذاكر بالليل بعد الشغل ويتفرج على أفلام إيطالية بترجمة. دلوقتي عنده أصحاب إيطاليين كتير وبيقول إنه حاسس إنه جزء من المدينة، رغم إنه بيوحشه أهله."],
+    qs:[
+      { q:"أحمد وصل تورينو من كام سنة؟", opts:["سنتين","خمس سنين","عشر سنين","سنة"], a:1 },
+      { q:"إيه أهم حاجة ساعدته من وجهة نظره؟", opts:["الاستمرارية في الدراسة","إنه سافر بلده","الفلوس","الحظ"], a:0 },
+      { q:"إيه اللي لسه بيوحشه؟", opts:["أكله المفضل","أهله","شغله القديم","مدينة القاهرة"], a:1 }
+    ]},
+  { id:"r-traffico", level:"B1", title:"مشكلة الزحمة", titleIt:"Il problema del traffico",
+    it:["Nelle grandi città italiane il traffico è un problema serio. Ogni mattina migliaia di persone prendono l'auto per andare al lavoro, e le strade del centro si riempiono di macchine. L'aria diventa più sporca e i tempi di viaggio aumentano.","Molte città stanno provando a cambiare le cose: hanno creato piste ciclabili, hanno migliorato gli autobus e hanno introdotto le zone a traffico limitato. Secondo gli esperti, però, la soluzione migliore sarebbe lavorare di più da casa e usare i mezzi pubblici."],
+    ar:["في المدن الإيطالية الكبيرة الزحمة مشكلة جدية. كل صباح آلاف الناس بيركبوا العربية عشان يروحوا الشغل، وشوارع وسط البلد بتتملى عربيات. الهوا بيبقى أوسخ ووقت الطريق بيزيد.","مدن كتير بتحاول تغيّر الوضع: عملوا مسارات عجل، وحسّنوا الأتوبيسات، وعملوا مناطق ممنوع فيها العربيات. لكن من رأي الخبراء الحل الأحسن يبقى الشغل من البيت أكتر واستخدام المواصلات العامة."],
+    qs:[
+      { q:"إيه المشكلة الأساسية في النص؟", opts:["الزحمة في المدن الكبيرة","غلاء الأكل","قلة المدارس","السياحة"], a:0 },
+      { q:"المدن عملت إيه عشان تحل المشكلة؟", opts:["منعت المواصلات","عملت مسارات عجل ومناطق محدودة للعربيات","زودت العربيات","قللت الشغل"], a:1 },
+      { q:"الحل الأفضل من رأي الخبراء؟", opts:["الشغل من البيت والمواصلات العامة","السفر بره المدينة","شراء عربيات جديدة","توسيع الشوارع"], a:0 }
+    ]},
+  { id:"r-cena", level:"B1", title:"عزومة عند أصحاب", titleIt:"Una cena tra amici",
+    it:["Sabato sera Giulia ha invitato sei amici a cena. Ha preparato una lasagna, un'insalata e una torta al cioccolato. Quando gli ospiti sono arrivati, hanno portato del vino e dei dolci.","Durante la cena hanno parlato di lavoro, di viaggi e dei loro progetti per l'estate. Marco ha raccontato che vorrebbe aprire un piccolo ristorante, e tutti gli hanno detto che l'idea è buona. Alla fine Giulia ha detto: «La prossima volta cucinate voi!»"],
+    ar:["مساء السبت جوليا عزمت ستة أصحاب على العشا. عملت لازانيا وسلطة وتورتة شوكولاتة. لما الضيوف وصلوا جابوا نبيذ وحلويات.","أثناء العشا اتكلموا عن الشغل والسفر وخططهم للصيف. ماركو حكى إنه نفسه يفتح مطعم صغير، وكلهم قالوله إن الفكرة كويسة. في الآخر جوليا قالت: «المرة الجاية انتوا اللي تطبخوا!»"],
+    qs:[
+      { q:"جوليا عزمت كام صاحب؟", opts:["أربعة","ستة","ثمانية","تلاتة"], a:1 },
+      { q:"ماركو نفسه يعمل إيه؟", opts:["يفتح مطعم صغير","يسافر","يغيّر شغله","يتعلم طبخ"], a:0 },
+      { q:"جوليا قالت إيه في الآخر؟", opts:["إن الأكل وحش","إن المرة الجاية هم يطبخوا","إنها هتسافر","إنها مش هتعزم حد تاني"], a:1 }
+    ]}
+]);
+
+ITALIANO.drills.B1 = [
+  { type:"gap", q:"Domani ___ a Roma. (andare, futuro)", opts:["andrò","vado","sono andato","andrei"], a:0, note:"المستقبل: andrò" },
+  { type:"gap", q:"___ un bicchiere d'acqua, per favore. (condizionale)", opts:["Vorrei","Voglio","Volevo","Vorrei stato"], a:0, note:"الطلب المؤدب: vorrei" },
+  { type:"gap", q:"Penso che lui ___ ragione.", opts:["abbia","ha","aveva","avrà"], a:0, note:"penso che + congiuntivo: abbia" },
+  { type:"gap", q:"Spero che tu ___ bene.", opts:["stia","stai","stai stato","starai"], a:0, note:"congiuntivo di stare: stia" },
+  { type:"gap", q:"Mentre ___ , è arrivato Ahmed. (studiare, imperfetto)", opts:["studiavo","ho studiato","studio","studierò"], a:0, note:"وصف حدث مستمر في الماضي: imperfetto" },
+  { type:"gap", q:"Il libro? ___ ho già letto.", opts:["L'","Lo","La","Gli"], a:0, note:"l'ho letto: الضمير المباشر قبل حرف متحرك" },
+  { type:"gap", q:"Quanti caffè bevi? ___ bevo due.", opts:["Ne","Ci","Lo","Li"], a:0, note:"ne للكمية" },
+  { type:"gap", q:"Vai a Roma? Sì, ___ vado domani.", opts:["ci","ne","lo","la"], a:0, note:"ci = هناك" },
+  { type:"gap", q:"Se avrò tempo, ___ al cinema.", opts:["andrei","andrò","vado","sono andato"], a:1, note:"الجملة الشرطية من النوع الأول: futuro" },
+  { type:"gap", q:"È importante che voi ___ ogni giorno.", opts:["studiate","studiate bene","studiate voi","studiatevo"], a:0, note:"congiuntivo: studiate" },
+  { type:"verb", q:"(io) ___ il conto, per favore. (volere, condizionale)", opts:["vorrei","voglio","vorrò","volevo"], a:0 },
+  { type:"verb", q:"(loro) ___ partire domani. (potere, futuro)", opts:["potranno","possono","potrebbero","poterono"], a:0 },
+  { type:"verb", q:"(tu) ___ studiare di più. (dovere, condizionale)", opts:["dovresti","devi","dovrai","dovevi"], a:0 },
+  { type:"verb", q:"(lui) ___ sempre la verità. (dire, presente)", opts:["dice","dici","dico","dicono"], a:0 },
+  { type:"verb", q:"Ieri (noi) ___ a casa tutto il giorno. (stare, passato prossimo)", opts:["siamo stati","abbiamo stato","siamo stato","stiamo"], a:0 },
+  { type:"verb", q:"Se (io) ___ più tempo, viaggerei di più. (avere, congiuntivo imperfetto)", opts:["avessi","ho","avrò","avevo"], a:0 },
+  { type:"verb", q:"(loro) ___ italiani molto bene. (parlare, presente)", opts:["parlano","parla","parliamo","parlate"], a:0 },
+  { type:"verb", q:"Domani (io) ___ a casa alle otto. (essere, futuro)", opts:["sarò","sono","ero","sarei"], a:0 },
+  { type:"order", q:"رتب الجملة", words:["Se","ho","tempo","vado","in","palestra"], answer:"Se ho tempo vado in palestra", ar:"لو عندي وقت بروح الجيم" },
+  { type:"order", q:"رتب الجملة", words:["Penso","che","questo","libro","sia","interessante"], answer:"Penso che questo libro sia interessante", ar:"أظن إن الكتاب ده مشوق" },
+  { type:"order", q:"رتب الجملة", words:["Vorrei","cambiare","camera","per","favore"], answer:"Vorrei cambiare camera per favore", ar:"كنت عايز أغيّر الأوضة لو سمحت" },
+  { type:"order", q:"رتب الجملة", words:["Non","credo","che","lui","abbia","ragione"], answer:"Non credo che lui abbia ragione", ar:"مش مصدق إنه عنده حق" },
+  { type:"order", q:"رتب الجملة", words:["Dopo","la","laurea","cercherò","un","lavoro"], answer:"Dopo la laurea cercherò un lavoro", ar:"بعد التخرج هدور على شغل" },
+  { type:"order", q:"رتب الجملة", words:["Mi","puoi","dire","dove","è","la","stazione"], answer:"Mi puoi dire dove è la stazione", ar:"ممكن تقولي المحطة فين" }
+];
+
+/* ================= فيديوهات متحققة (يوتيوب) ================= */
+ITALIANO.videos = [
+  { id:"SL75yHWnkUA", level:"A1", topic:"حروف ونطق — الدرس الأول", title:"تعلم الإيطالية من الصفر — الدرس 1",
+    channel:"Learn With Asmae Academy", note:"شرح بالعربي من البداية" },
+  { id:"O82rxx9d9Rc", level:"A1", topic:"ترجمة من العربي للإيطالي", title:"تعلم اللغة الإيطالية بالعربية — الدرس 1",
+    channel:"almoOosh italiano33", note:"ترجمة جمل بسيطة" },
+  { id:"XYCPfUu40rQ", level:"A1", topic:"جمل هامة للمبتدئين", title:"جمل هامة جداً للمبتدئين — مستوى A1",
+    channel:"Prolingoo Italian", note:"جمل قصيرة بصوت طبيعي" },
+  { id:"3da0ZNrI3vw", level:"A2", topic:"قواعد: المقارنة والتفضيل", title:"المقارنة والتفضيل (il comparativo / il superlativo)",
+    channel:"Per più d'Italiano", note:"شرح قواعد بالعربي" },
+  { id:"K9nws8jYaao", level:"B1", topic:"حروف الجر — استخدامات B1", title:"حروف الجر الإيطالية — استخدامات للمستوى B1",
+    channel:"Filmato Mafiato", note:"الحلقة الثالثة من السلسلة" }
+];
+
+</script>
+<script>
+/* إيطاليانو — منطق التطبيق (مستويات A1/A2/B1) */
+(function () {
+  "use strict";
+
+  var KEY = "italiano.v1";
+  var view = document.getElementById("view");
+  var D = window.ITALIANO;
+
+  /* ---------- state ---------- */
+  function load() {
+    var base = { learned: [], xp: 0, best: {}, streak: { last: null, days: 0 }, level: "A1", exams: {}, readDone: {} };
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return base;
+      var o = JSON.parse(raw) || {};
+      if (Array.isArray(o.learned)) base.learned = o.learned;
+      if (o.xp) base.xp = o.xp;
+      if (o.best) base.best = o.best;
+      if (o.streak) base.streak = o.streak;
+      if (o.level) base.level = o.level;
+      if (o.exams) base.exams = o.exams;
+      if (o.readDone) base.readDone = o.readDone;
+    } catch (e) {}
+    return base;
+  }
+  var S = load();
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function todayKey(d) {
+    d = d || new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function touchStreak() {
+    var t = todayKey(), y = new Date(); y.setDate(y.getDate() - 1);
+    if (S.streak.last === t) return;
+    S.streak.days = S.streak.last === todayKey(y) ? (S.streak.days || 0) + 1 : 1;
+    S.streak.last = t; save();
+  }
+  function addXp(n) { S.xp = (S.xp || 0) + n; save(); paintXp(); }
+  function paintXp() { var el = document.getElementById("xpVal"); if (el) el.textContent = S.xp || 0; }
+  function isLearned(it) { return S.learned.indexOf(it) !== -1; }
+  function toggleLearn(it, btn) {
+    var i = S.learned.indexOf(it);
+    if (i === -1) { S.learned.push(it); addXp(5); toast("اتقنتها ✓ +5"); }
+    else { S.learned.splice(i, 1); toast("شلناها من المتقن"); }
+    save();
+    if (btn) { btn.classList.toggle("on", isLearned(it)); btn.innerHTML = isLearned(it) ? ICON.starOn : ICON.star; }
+    var card = btn && btn.closest(".word"); if (card) card.classList.toggle("learned", isLearned(it));
+    refreshHomeStats();
+  }
+  function level() { return S.level || "A1"; }
+  function setLevel(l) { S.level = l; save(); route(); }
+
+  /* ---------- utils ---------- */
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function toast(msg) {
+    var t = document.getElementById("toast"); if (!t) return;
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("show"); }, 2000);
+  }
+  function shuffle(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function norm(s) { return String(s).toLowerCase().replace(/[.,!?;:«»"']/g, "").replace(/\s+/g, " ").trim(); }
+
+  /* ---------- icons ---------- */
+  var SVG = function (d, size) {
+    return '<svg viewBox="0 0 24 24" width="' + (size || 22) + '" height="' + (size || 22) + '" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + d + "</svg>";
+  };
+  var ICON = {
+    alphabet: SVG('<path d="M4 19 9.5 5 15 19"/><path d="M6.2 14.5h6.6"/><path d="M18 12.5c1.6-1 3-.4 3 1.4V19"/>'),
+    chat: SVG('<path d="M21 11.5a8.2 8.2 0 0 1-11.9 7.3L4 20.5l1.7-4.7A8.2 8.2 0 1 1 21 11.5z"/>'),
+    book: SVG('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7.5h7M8 11h7"/>'),
+    hash: SVG('<path d="M8 3 6 21M18 3l-2 18M3.5 8.5h17M3 15.5h17"/>'),
+    target: SVG('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>'),
+    chart: SVG('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
+    play: SVG('<circle cx="12" cy="12" r="8.5"/><path d="m10 8.4 6 3.6-6 3.6z"/>'),
+    flame: '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="color:#c0323c"><path d="M12 2c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-5 .5 2 1.5 2.5 2.5 2.5C11 7 10.5 4 12 2z"/></svg>',
+    bolt: '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="color:#b98900"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>',
+    speaker: SVG('<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>', 18),
+    star: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></svg>',
+    starOn: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></svg>'
+  };
+  var MONO = ["#0f5132", "#8a4b1f", "#1f4e79", "#7a2b3c", "#4a5d23", "#6b3fa0", "#0d6b6b", "#8a6d00"];
+  function mono(i, text) {
+    var c = MONO[i % MONO.length];
+    return '<span class="mono" style="background:' + c + '1a;color:' + c + '">' + esc(text) + "</span>";
+  }
+
+  /* ---------- speech ---------- */
+  var voices = [];
+  function loadVoices() { try { voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : []; } catch (e) { voices = []; } }
+  if (window.speechSynthesis) { loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; }
+  function speak(text) {
+    if (!window.speechSynthesis) { toast("الصوت مش مدعوم على المتصفح ده"); return; }
+    try {
+      window.speechSynthesis.cancel();
+      if (!voices.length) loadVoices();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "it-IT"; u.rate = 0.82;
+      var v = null;
+      for (var i = 0; i < voices.length; i++) { if (/^it([-_]|$)/i.test(voices[i].lang)) { v = voices[i]; break; } }
+      if (v) u.voice = v;
+      window.speechSynthesis.speak(u);
+      if (!v) toast("مفيش صوت إيطالي على الجهاز — هنطق بالصوت الافتراضي");
+    } catch (e) { toast("مش قادر يشغّل الصوت"); }
+  }
+
+  /* ---------- pools ---------- */
+  function allWords() {
+    var out = [];
+    D.vocab.forEach(function (t) { t.words.forEach(function (w) { out.push({ it: w.it, ar: w.ar, tr: w.tr, theme: t.theme }); }); });
+    return out;
+  }
+  function allPhrases() {
+    var out = [];
+    D.phrases.forEach(function (c) { c.items.forEach(function (p) { out.push({ it: p.it, ar: p.ar, tr: p.tr, theme: c.cat }); }); });
+    return out;
+  }
+  function allNumbers() {
+    var out = [];
+    D.numbers.forEach(function (g) { g.items.forEach(function (n) { out.push({ it: n.it, ar: n.n, tr: n.tr, theme: "أرقام" }); }); });
+    return out;
+  }
+  function vocabMix() { return allWords().concat(allPhrases()).concat(allNumbers()); }
+  function readingsFor(lv) { return (D.readings || []).filter(function (r) { return r.level === lv; }); }
+  function dialoguesFor(lv) { return (D.dialogues || []).filter(function (r) { return r.level === lv; }); }
+  function grammarFor(lv) { return (D.grammar || []).filter(function (r) { return r.level === lv; }); }
+  function conjFor(lv) { return (D.conj || []).filter(function (r) { return r.level === lv; }); }
+  function drillsFor(lv) { return ((D.drills || {})[lv]) || []; }
+  function videosFor(lv) { return (D.videos || []).filter(function (v) { return v.level === lv; }); }
+  function dailyPhrase() {
+    var all = allPhrases(), seed = 0, k = todayKey();
+    for (var i = 0; i < k.length; i++) seed = (seed * 31 + k.charCodeAt(i)) % 100000;
+    return all[seed % all.length];
+  }
+  function learnableCount() { return allWords().length + allPhrases().length + allNumbers().length; }
+
+  /* ---------- shared bits ---------- */
+  function speakBtn(text) {
+    return '<button class="iconbtn" data-speak="' + esc(text) + '" aria-label="اسمع النطق">' + ICON.speaker + "</button>";
+  }
+  function learnBtn(it) {
+    var on = isLearned(it);
+    return '<button class="iconbtn' + (on ? " on" : "") + '" data-learn="' + esc(it) + '" aria-label="أتقنتها">' + (on ? ICON.starOn : ICON.star) + "</button>";
+  }
+  function wordCard(w) {
+    return '<div class="word' + (isLearned(w.it) ? " learned" : "") + '">' +
+      '<div class="it">' + esc(w.it) + "</div>" +
+      '<div class="ar">' + esc(w.ar) + "</div>" +
+      '<div class="tr">' + esc(w.tr) + "</div>" +
+      '<div class="acts">' + speakBtn(w.it) + learnBtn(w.it) + "</div></div>";
+  }
+  function phraseRow(p) {
+    return '<div class="phrase"><div class="txt"><div class="it">' + esc(p.it) + "</div>" +
+      '<div class="ar">' + esc(p.ar) + "</div>" + (p.tr ? '<div class="tr">' + esc(p.tr) + "</div>" : "") + "</div>" +
+      '<div style="display:flex;flex-direction:column;gap:6px">' + speakBtn(p.it) + "</div></div>";
+  }
+  function statRow(label, val, pct) {
+    return '<div class="stat"><div class="row"><span>' + label + '</span><b dir="ltr">' + val + "</b></div>" +
+      '<div class="bar"><i style="width:' + Math.max(2, Math.min(100, pct)) + '%"></i></div></div>';
+  }
+  function levelBar() {
+    var el = document.getElementById("levelbar"); if (!el) return;
+    el.innerHTML = '<span class="lbl">المستوى</span>' + (D.levels || []).map(function (l) {
+      return '<button class="lvl' + (l.id === level() ? " on" : "") + '" data-level="' + l.id + '">' + l.id + " · " + esc(l.name) + "</button>";
+    }).join("");
+  }
+  function levelName(lv) {
+    var n = lv; (D.levels || []).forEach(function (l) { if (l.id === lv) n = l.name; }); return n;
+  }
+
+  /* ---------- home ---------- */
+  function renderHome() {
+    var lv = level(), learned = S.learned.length, best = bestOverall(), dp = dailyPhrase();
+    var exam = S.exams[lv];
+    return '' +
+      '<section class="hero"><h2>اتعلم إيطالي — مستوى ' + lv + "</h2>" +
+        "<p>" + esc(levelName(lv)) + ": " + esc(levelDesc(lv)) + "</p>" +
+        '<div class="cta"><a class="btn btn-light" href="#/lessons">دروس المستوى</a>' +
+        '<a class="btn btn-ghost" href="#/quiz">امتحان ' + lv + "</a></div></section>" +
+
+      '<section class="sec" style="margin-top:18px"><div class="sec-head"><h2>عبارة النهاردة</h2><span>بتتغير كل يوم</span></div>' +
+        '<div class="daily"><div class="it">' + esc(dp.it) + "</div><div class=\"ar\">" + esc(dp.ar) + "</div>" +
+        '<div class="tr">' + esc(dp.tr) + '</div><div style="margin-top:10px">' + speakBtn(dp.it) + "</div></div></section>" +
+
+      '<section class="sec"><div class="sec-head"><h2>المستوى ' + lv + "</h2><span>" + esc(levelName(lv)) + "</span></div>" +
+        '<div class="tiles">' +
+          '<a class="tile" href="#/lessons"><span class="ico">' + ICON.book + "</span><b>الدروس</b><small>" + lessonsSummary(lv) + "</small></a>" +
+          '<a class="tile" href="#/vocab"><span class="ico">' + ICON.hash + "</span><b>كلمات</b><small>" + allWords().length + " كلمة في " + D.vocab.length + " موضوع</small></a>" +
+          '<a class="tile" href="#/reading"><span class="ico">' + ICON.chat + "</span><b>قراءة</b><small>" + readingsFor(lv).length + " نص بأسئلة فهم</small></a>" +
+          '<a class="tile" href="#/videos"><span class="ico">' + ICON.play + "</span><b>فيديو</b><small>" + videosFor(lv).length + " درس مصوّر</small></a>" +
+          '<a class="tile" href="#/quiz"><span class="ico">' + ICON.target + "</span><b>اختبار وامتحان</b><small>تمرين + امتحان المستوى</small></a>" +
+          '<a class="tile" href="#/progress"><span class="ico">' + ICON.chart + "</span><b>تقدّمي</b><small>المتقن والنتايج والامتحانات</small></a>" +
+        "</div></section>" +
+
+      '<section class="sec"><div class="sec-head"><h2>تقدّمك</h2><a href="#/progress">التفاصيل</a></div>' +
+        '<div class="card" id="homeStats">' + homeStatsHtml(learnableCount(), learned, best) + "</div></section>" +
+      '<p class="footnote">إيطاليانو — مجاني، على الموبايل، من غير تحميل ولا حساب.<br>لو الصوت مش إيطالي، نزّل حزمة الصوت الإيطالي من إعدادات جهازك.</p>';
+  }
+  function levelDesc(lv) {
+    var d = "";
+    (D.levels || []).forEach(function (l) { if (l.id === lv) d = l.desc; });
+    return d;
+  }
+  function lessonsSummary(lv) {
+    if (lv === "A1") return "الحروف والنطق والعبارات";
+    return dialoguesFor(lv).length + " حوار · " + grammarFor(lv).length + " قاعدة · " + conjFor(lv).length + " فعل";
+  }
+  function bestOverall() {
+    var best = 0, key = null;
+    Object.keys(S.best).forEach(function (k) {
+      var b = S.best[k], p = b.total ? b.score / b.total : 0;
+      if (p > best) { best = p; key = k; }
+    });
+    return best ? { pct: Math.round(best * 100), key: key } : null;
+  }
+  function homeStatsHtml(total, learned, best) {
+    var lv = level(), ex = S.exams[lv];
+    return statRow("كلمات وعبارات أتقنتها", learned + " / " + total, total ? (learned / total) * 100 : 0) +
+      statRow("أفضل نتيجة اختبار", best ? best.pct + "%" : "لسه", best ? best.pct : 0) +
+      statRow("امتحان " + lv, ex ? ex.pct + "% (" + ex.score + "/" + ex.total + ")" : "لسه", ex ? ex.pct : 0) +
+      '<div class="badges"><span class="badge">' + ICON.flame + ' سلسلة أيام <b dir="ltr">' + (S.streak.days || 0) + "</b></span>" +
+      '<span class="badge">' + ICON.bolt + ' نقاط <b dir="ltr">' + (S.xp || 0) + "</b></span></div>";
+  }
+  function refreshHomeStats() {
+    var box = document.getElementById("homeStats");
+    if (box) box.innerHTML = homeStatsHtml(learnableCount(), S.learned.length, bestOverall());
+  }
+
+  /* ---------- lessons ---------- */
+  function renderLessons() {
+    var lv = level();
+    if (lv === "A1") return renderA1Lessons();
+    var dl = dialoguesFor(lv), gr = grammarFor(lv), cj = conjFor(lv);
+    var dHtml = dl.map(function (d) {
+      return '<a class="card" href="#/dialogue/' + d.id + '" style="display:block">' +
+        '<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline">' +
+        "<b>" + esc(d.title) + '</b><small class="muted it">' + esc(d.titleIt) + "</small></div>" +
+        '<div class="small muted">' + d.lines.length + " جملة · مع الترجمة والصوت</div></a>";
+    }).join("");
+    var gHtml = gr.map(function (g) {
+      return '<details class="rule"><summary>' + esc(g.title) + '</summary><div class="body">' + esc(g.body) +
+        (g.ex || []).map(function (x) {
+          return '<div class="ex"><span class="it">' + esc(x.it) + "</span> — " + esc(x.ar) + " " + speakBtn(x.it) + "</div>";
+        }).join("") + "</div></details>";
+    }).join("");
+    var cHtml = cj.map(function (v) {
+      return '<div class="verb"><h3><span class="it">' + esc(v.verb) + "</span><small>" + esc(v.ar) + "</small></h3>" +
+        v.tenses.map(function (t) {
+          return '<div class="tense"><div class="tn">' + esc(t.name) + "</div>" +
+            t.forms.map(function (f) {
+              return '<div class="conjrow"><span class="p">' + esc(f[0]) + '</span><span class="f">' + esc(f[1]) + "</span></div>";
+            }).join("") + "</div>";
+        }).join("") + "</div>";
+    }).join("");
+    return '<section class="sec"><div class="sec-head"><h2>دروس ' + lv + "</h2><span>" + esc(levelName(lv)) + "</span></div>" +
+        '<div class="sec-head" style="margin-top:6px"><h3 style="font-size:.95rem">حوارات كاملة</h3></div>' + dHtml + "</section>" +
+      '<section class="sec"><div class="sec-head"><h2>قواعد</h2><span>' + gr.length + " قاعدة</span></div>" + gHtml + "</section>" +
+      '<section class="sec"><div class="sec-head"><h2>تصريف الأفعال</h2><span>' + cj.length + " فعل</span></div>" + cHtml + "</section>" +
+      '<section class="sec"><a class="btn btn-primary" style="width:100%" href="#/quiz">امتحان ' + lv + "</a></section>";
+  }
+  function renderA1Lessons() {
+    var grid = D.alphabet.map(function (l, i) {
+      return '<button class="letter' + (i === letterIdx ? " on" : "") + '" data-letter="' + i + '">' +
+        '<span class="big">' + esc(l.l) + '</span><span class="nm">' + esc(l.name) + "</span></button>";
+    }).join("");
+    var rules = D.rules.map(function (r) {
+      return '<details class="rule"><summary>' + esc(r.t) + '</summary><div class="body">' + esc(r.b) +
+        r.ex.map(function (x) { return '<div class="ex"><span class="it">' + esc(x.it) + "</span> — " + esc(x.ar) + ' <span class="muted">(' + esc(x.tr) + ")</span> " + speakBtn(x.it) + "</div>"; }).join("") +
+        "</div></details>";
+    }).join("");
+    var chips = D.phrases.map(function (c, i) {
+      return '<button class="chip' + (i === phraseCat ? " on" : "") + '" data-pcat="' + i + '">' + esc(c.cat) + "</button>";
+    }).join("");
+    return '<section class="sec"><div class="sec-head"><h2>الحروف الإيطالية</h2><span>اضغط على حرف</span></div>' +
+        '<div class="letters">' + grid + "</div></section>" +
+      '<section class="sec"><div id="letterDetail">' + letterDetailHtml(letterIdx) + "</div></section>" +
+      '<section class="sec"><div class="sec-head"><h2>قواعد النطق</h2><span>10 قواعد</span></div>' + rules + "</section>" +
+      '<section class="sec"><div class="sec-head"><h2>عبارات يومية</h2><span>' + allPhrases().length + " عبارة</span></div>" +
+        '<div class="chips">' + chips + '</div><div id="phraseList">' + phraseListHtml(phraseCat) + "</div></section>" +
+      '<p class="footnote">المستوى A1: أساس النطق والعبارات. لما تخلصه، انزل على A2 من الشريط فوق.</p>';
+  }
+  function letterDetailHtml(i) {
+    var l = D.alphabet[i];
+    return '<div class="detail"><div class="big">' + esc(l.l) + "</div>" +
+      '<div class="kv"><span>الاسم</span><span>' + esc(l.name) + "</span></div>" +
+      '<div class="kv"><span>النطق</span><span>' + esc(l.sound) + "</span></div>" +
+      '<div class="ex"><div class="it">' + esc(l.ex.it) + "</div><div>" + esc(l.ex.ar) +
+      ' <span class="muted">(' + esc(l.ex.tr) + ")</span></div>" +
+      '<div style="margin-top:8px">' + speakBtn(l.ex.it) + "</div></div></div>";
+  }
+  function phraseListHtml(i) { return D.phrases[i].items.map(phraseRow).join(""); }
+  var letterIdx = 0, phraseCat = 0;
+
+  /* ---------- dialogue ---------- */
+  function renderDialogue(id) {
+    var d = null;
+    (D.dialogues || []).forEach(function (x) { if (x.id === id) d = x; });
+    if (!d) return '<section class="sec"><div class="card">الحوار مش موجود. <a href="#/lessons">ارجع للدروس</a></div></section>';
+    var html = d.lines.map(function (l, i) {
+      return '<div class="bubble' + (i % 2 ? " b" : "") + '"><div class="who">' + esc(l.who) + "</div>" +
+        '<div class="say"><div class="it">' + esc(l.it) + '</div><div class="ar">' + esc(l.ar) + "</div>" +
+        '<div class="spk">' + speakBtn(l.it) + "</div></div></div>";
+    }).join("");
+    return '<section class="sec"><div class="sec-head"><h2>' + esc(d.title) + '</h2><a href="#/lessons">الدروس</a></div>' +
+      '<div class="small muted it" style="margin:-4px 2px 10px">' + esc(d.titleIt) + "</div>" + html +
+      '<div class="card small muted" style="margin-top:8px">اسمع كل جملة وكرّرها بصوت عالي — ده أسرع طريق للنطق.</div></section>';
+  }
+
+  /* ---------- vocab ---------- */
+  function renderVocab() {
+    var tiles = D.vocab.map(function (t, ti) {
+      var done = t.words.filter(function (w) { return isLearned(w.it); }).length;
+      return '<a class="tile" href="#/theme/' + t.id + '">' + mono(ti, t.theme.slice(0, 1)) + "<b>" + esc(t.theme) +
+        "</b><small>" + done + " / " + t.words.length + " متقنة</small></a>";
+    }).join("");
+    return '<section class="sec"><div class="sec-head"><h2>كلمات</h2><span>' + allWords().length + " كلمة</span></div>" +
+      '<div class="tiles"><a class="tile" href="#/numbers"><span class="ico">' + ICON.hash + "</span><b>الأرقام</b><small>" + allNumbers().length + " رقم</small></a>" + tiles + "</div></section>" +
+      '<p class="footnote">نفس المفردات بتخدم كل المستويات — A1 أساس، A2 و B1 بيبنوا عليها.</p>';
+  }
+  function renderTheme(id) {
+    var t = null;
+    D.vocab.forEach(function (x) { if (x.id === id) t = x; });
+    if (!t) return '<section class="sec"><div class="card">الموضوع مش موجود. <a href="#/vocab">ارجع للكلمات</a></div></section>';
+    return '<section class="sec"><div class="sec-head"><h2>' + esc(t.theme) + '</h2><a href="#/vocab">كل المواضيع</a></div>' +
+      '<div class="words">' + t.words.map(wordCard).join("") + "</div></section>" +
+      '<section class="sec"><a class="btn btn-primary" style="width:100%" href="#/quiz">اختبر نفسك</a></section>';
+  }
+  function renderNumbers() {
+    var groups = D.numbers.map(function (g) {
+      return '<div class="sec-head" style="margin-top:14px"><h3 style="font-size:.95rem">' + esc(g.title) + "</h3></div>" +
+        '<div class="numgrid">' + g.items.map(function (n) {
+          return '<div class="num" data-speak="' + esc(n.it) + '"><div class="n">' + esc(n.n) + '</div><div class="it">' + esc(n.it) +
+            '</div><div class="tr">' + esc(n.tr) + "</div></div>";
+        }).join("") + "</div>";
+    }).join("");
+    return '<section class="sec"><div class="sec-head"><h2>الأرقام</h2><span>اضغط على الرقم تسمعه</span></div>' + groups + "</section>" +
+      '<section class="sec"><div class="card small muted">من 21 لـ 99: العشرات + الواحد، والاتنين بيتدمجوا (venti + uno = ventuno).</div></section>';
+  }
+
+  /* ---------- reading ---------- */
+  function renderReading() {
+    var lv = level(), rs = readingsFor(lv);
+    if (!rs.length) {
+      return '<section class="sec"><div class="sec-head"><h2>قراءة ' + lv + "</h2></div>" +
+        '<div class="card">مفيش نصوص في المستوى ده لسه. جرّب مستوى A2 أو B1 من الشريط فوق، أو ابدأ بالحروف في A1.</div></section>';
+    }
+    var list = rs.map(function (r) {
+      var done = S.readDone[r.id];
+      return '<a class="card" href="#/reading/' + r.id + '" style="display:block">' +
+        '<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><b>' + esc(r.title) + "</b>" +
+        '<small class="muted it">' + esc(r.titleIt) + "</small></div>" +
+        '<div class="small muted">' + r.qs.length + " أسئلة فهم" + (done ? " · تم ✓" : "") + "</div></a>";
+    }).join("");
+    return '<section class="sec"><div class="sec-head"><h2>قراءة ' + lv + "</h2><span>" + rs.length + " نص</span></div>" + list + "</section>";
+  }
+  function renderReadingDetail(id) {
+    var r = null;
+    readingsFor(level()).forEach(function (x) { if (x.id === id) r = x; });
+    if (!r) (D.readings || []).forEach(function (x) { if (x.id === id) r = x; });
+    if (!r) return '<section class="sec"><div class="card">النص مش موجود. <a href="#/reading">ارجع للقراءة</a></div></section>';
+    var it = r.it.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
+    var ar = r.ar.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
+    var qs = r.qs.map(function (q, qi) {
+      return '<div class="qbox" data-q="' + qi + '"><div class="qq">' + (qi + 1) + ". " + esc(q.q) + "</div>" +
+        q.opts.map(function (o, oi) {
+          return '<button class="qopt" data-rq="' + qi + '" data-ro="' + oi + '">' + esc(o) + "</button>";
+        }).join("") + "</div>";
+    }).join("");
+    return '<section class="sec"><div class="sec-head"><h2>' + esc(r.title) + '</h2><a href="#/reading">القراءة</a></div>' +
+      '<div class="small muted it" style="margin:-4px 2px 8px">' + esc(r.titleIt) + "</div>" +
+      '<div class="toggle"><button data-rt="it" class="on">الإيطالي</button><button data-rt="ar">العربي</button></div>' +
+      '<div class="read" id="readBox">' + it + '</div><div class="read" id="readAr" style="display:none;margin-top:10px"><div class="ar">' + ar + "</div></div>" +
+      "</section>" +
+      '<section class="sec"><div class="sec-head"><h2>أسئلة الفهم</h2><span>' + r.qs.length + " أسئلة</span></div>" +
+      '<div class="card" id="rqBox">' + qs + '</div><div id="rqScore" class="small muted" style="margin-top:8px"></div></section>';
+  }
+
+  /* ---------- videos ---------- */
+  function renderVideos() {
+    var lv = level(), vs = videosFor(lv);
+    var other = (D.levels || []).filter(function (l) { return l.id !== lv && videosFor(l.id).length; })
+      .map(function (l) { return '<button class="chip" data-golevel="' + l.id + '">' + l.id + " (" + videosFor(l.id).length + ")</button>"; }).join("");
+    var body = vs.length ? vs.map(function (v) {
+      return '<div class="vcard" data-vwrap="' + v.id + '">' +
+        '<button class="vthumb" data-vid="' + v.id + '" aria-label="شغّل الفيديو">' +
+          '<img src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" alt="" loading="lazy">' +
+          '<span class="play">▶</span></button>' +
+        '<div class="vmeta"><b>' + esc(v.title) + "</b>" +
+          '<small>' + esc(v.channel) + " · " + esc(v.topic) + "</small>" +
+          (v.note ? '<div class="small muted" style="margin-top:4px">' + esc(v.note) + "</div>" : "") +
+        "</div></div>";
+    }).join("") : '<div class="card">مفيش فيديوهات متحققة للمستوى ده لحد دلوقتي. ' +
+        (other ? '<div style="margin-top:8px">فيه فيديو في: ' + other + "</div>" : "") + "</div>";
+    return '<section class="sec"><div class="sec-head"><h2>فيديو ' + lv + "</h2><span>" + vs.length + " درس</span></div>" + body + "</section>" +
+      '<p class="footnote">الفيديوهات من يوتيوب ومشغولة من غير تحميل. كل واحد اتفتح واتأكدنا من عنوانه وقناته قبل ما نضيفه.</p>';
+  }
+
+  /* ---------- quiz engine ---------- */
+  var Q = null;
+  function translationQuestions(pool, n) {
+    var picked = shuffle(pool).slice(0, n), out = [];
+    picked.forEach(function (item, idx) {
+      var dir = idx % 2 === 0 ? "it2ar" : "ar2it";
+      var answer = dir === "it2ar" ? item.ar : item.it, used = [answer], opts = [answer];
+      var others = shuffle(pool);
+      for (var i = 0; i < others.length && opts.length < 4; i++) {
+        var o = others[i];
+        if (o.it === item.it || o.ar === item.ar) continue;
+        var val = dir === "it2ar" ? o.ar : o.it;
+        if (used.indexOf(val) !== -1) continue;
+        used.push(val); opts.push(val);
+      }
+      out.push({ type: "mc", dir: dir, it: item.it, ar: item.ar, tr: item.tr, opts: shuffle(opts), answer: answer });
+    });
+    return out;
+  }
+  function drillQuestions(lv, n) {
+    return shuffle(drillsFor(lv)).slice(0, n).map(function (d) {
+      if (d.type === "order") return { type: "order", words: shuffle(d.words), answer: d.answer, ar: d.ar };
+      return { type: d.type === "verb" ? "verb" : "gap", q: d.q, opts: d.opts, a: d.a, note: d.note };
+    });
+  }
+  function compQuestions(lv, n) {
+    var all = [];
+    readingsFor(lv).forEach(function (r) {
+      r.qs.forEach(function (q) { all.push({ type: "comp", q: q.q, opts: q.opts, a: q.a, from: r.title }); });
+    });
+    return shuffle(all).slice(0, n);
+  }
+  function examQuestions(lv) {
+    var qs = drillQuestions(lv, 10);
+    qs = qs.concat(compQuestions(lv, 3));
+    var need = 15 - qs.length;
+    return qs.concat(translationQuestions(vocabMix(), Math.max(2, need)));
+  }
+  function startQuiz(kind) {
+    var lv = level(), qs, label;
+    if (kind === "exam") { qs = examQuestions(lv); label = "امتحان " + lv; }
+    else if (kind === "words") { qs = translationQuestions(vocabMix(), 10); label = "مراجعة كلمات"; }
+    else { qs = drillQuestions(lv, 10); if (!qs.length) qs = translationQuestions(vocabMix(), 10); label = "تمرين " + lv; }
+    Q = { kind: kind, lv: lv, label: label, qs: qs, i: 0, score: 0, answered: false, picked: null, build: [], done: false };
+    render();
+  }
+  function renderQuizHome() {
+    var lv = level(), ex = S.exams[lv], pr = S.best["practice:" + lv], dr = drillsFor(lv).length;
+    return '<section class="sec"><div class="sec-head"><h2>اختبار ' + lv + "</h2><span>" + esc(levelName(lv)) + "</span></div>" +
+      '<div class="examcard"><h3>امتحان المستوى ' + lv + "</h3>" +
+        "<p>15 سؤال من دروس المستوى: فراغات، تصريف أفعال، ترتيب جملة، وفهم من النصوص. النجاح من 70%.</p>" +
+        (ex ? '<p style="margin-top:6px">أفضل نتيجة: ' + ex.score + "/" + ex.total + " (" + ex.pct + "%) · " + esc(ex.date) + "</p>" : "") +
+        '<button class="btn btn-light" data-start="exam">ابدأ الامتحان</button></div>' +
+      '<div class="card" style="margin-top:12px"><b>تمرين سريع</b>' +
+        '<div class="small muted">10 أسئلة من نفس نوع أسئلة الامتحان (' + dr + " سؤال متاح).</div>" +
+        (pr ? '<div class="small muted">أفضل نتيجة تمرين: ' + pr.score + "/" + pr.total + "</div>" : "") +
+        '<button class="btn btn-primary" data-start="practice" style="width:100%;margin-top:10px">ابدأ التمرين</button></div>' +
+      '<div class="card" style="margin-top:12px"><b>مراجعة كلمات</b><div class="small muted">ترجمة عربي/إيطالي من المفردات والعبارات.</div>' +
+        '<button class="btn btn-soft" data-start="words" style="width:100%;margin-top:10px">مراجعة الكلمات</button></div>' +
+      "</section>";
+  }
+  function renderQuizRun() {
+    if (!Q) return renderQuizHome();
+    if (Q.done) return quizResultHtml();
+    var q = Q.qs[Q.i], head = '<div class="qmeta"><span>سؤال ' + (Q.i + 1) + " من " + Q.qs.length + (Q.answered || Q.i > 0 ? "</span><span>النتيجة " + Q.score : "</span>") + "</div>";
+    var body = "", fb = "";
+    if (q.type === "mc") {
+      body = (q.dir === "it2ar"
+        ? '<div class="qprompt it">' + esc(q.it) + '</div><div class="qprompt small">إيه معناها بالعربي؟</div><div style="text-align:center;margin:-6px 0 10px">' + speakBtn(q.it) + "</div>"
+        : '<div class="qprompt" dir="auto">' + esc(q.ar) + '</div><div class="qprompt small">إيه الكلمة الإيطالية؟</div>') +
+        '<div class="opts">' + q.opts.map(function (o, i) {
+          var cls = "opt";
+          if (Q.answered) { if (o === q.answer) cls += " correct"; else if (o === Q.picked) cls += " wrong"; }
+          return '<button class="' + cls + '" data-opt="' + i + '" dir="auto"' + (Q.answered ? " disabled" : "") + ">" + esc(o) + "</button>";
+        }).join("") + "</div>";
+      if (Q.answered) {
+        var ok = Q.picked === q.answer;
+        fb = '<div class="feedback ' + (ok ? "ok" : "no") + '">' + (ok ? "صح ✓ " : "الإجابة الصح: ") +
+          '<b class="it">' + esc(q.it) + "</b> — " + esc(q.ar) + ' <span class="muted">(' + esc(q.tr) + ")</span>" + speakBtn(q.it) + "</div>";
+      }
+    } else if (q.type === "gap" || q.type === "verb") {
+      body = '<div class="qprompt small">' + (q.type === "verb" ? "اختار التصريف الصح" : "كمّل الفراغ") + "</div>" +
+        '<div class="qprompt" dir="ltr" style="font-size:1.1rem;text-align:center">' + esc(q.q) + "</div>" +
+        '<div class="opts">' + q.opts.map(function (o, i) {
+          var cls = "opt";
+          if (Q.answered) { if (i === q.a) cls += " correct"; else if (i === Q.picked) cls += " wrong"; }
+          return '<button class="' + cls + '" data-opt="' + i + '" dir="ltr"' + (Q.answered ? " disabled" : "") + ">" + esc(o) + "</button>";
+        }).join("") + "</div>";
+      if (Q.answered) {
+        var ok2 = Q.picked === q.a;
+        fb = '<div class="feedback ' + (ok2 ? "ok" : "no") + '">' + (ok2 ? "صح ✓ " : "الإجابة الصح: <b>" + esc(q.opts[q.a]) + "</b> — ") +
+          (q.note ? esc(q.note) : "") + "</div>";
+      }
+    } else if (q.type === "comp") {
+      body = '<div class="qprompt small">من نص: ' + esc(q.from) + "</div>" +
+        '<div class="qprompt" style="font-size:1.05rem">' + esc(q.q) + "</div>" +
+        '<div class="opts">' + q.opts.map(function (o, i) {
+          var cls = "opt";
+          if (Q.answered) { if (i === q.a) cls += " correct"; else if (i === Q.picked) cls += " wrong"; }
+          return '<button class="' + cls + '" data-opt="' + i + '"' + (Q.answered ? " disabled" : "") + ">" + esc(o) + "</button>";
+        }).join("") + "</div>";
+      if (Q.answered) {
+        var ok3 = Q.picked === q.a;
+        fb = '<div class="feedback ' + (ok3 ? "ok" : "no") + '">' + (ok3 ? "صح ✓" : "الإجابة الصح: <b>" + esc(q.opts[q.a]) + "</b>") + "</div>";
+      }
+    } else if (q.type === "order") {
+      var built = Q.build.map(function (wi, bi) {
+        return '<button class="wchip inbuild" data-unbuild="' + bi + '">' + esc(q.words[wi]) + "</button>";
+      }).join("");
+      var avail = q.words.map(function (w, wi) {
+        return '<button class="wchip' + (Q.build.indexOf(wi) !== -1 ? " used" : "") + '" data-build="' + wi + '">' + esc(w) + "</button>";
+      }).join("");
+      body = '<div class="qprompt small">' + esc(q.ar) + '</div><div class="qprompt small">رتب الكلمات</div>' +
+        '<div class="build">' + (built || '<span class="small muted" style="padding:8px">اضغط الكلمات بالترتيب</span>') + "</div>" +
+        '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">' + avail + "</div>" +
+        (Q.answered ? "" : '<button class="btn btn-primary" data-check="1" style="width:100%">تحقق</button>');
+      if (Q.answered) {
+        var ok4 = Q.picked === "ok";
+        fb = '<div class="feedback ' + (ok4 ? "ok" : "no") + '">' + (ok4 ? "صح ✓ " : "الصح: ") +
+          '<b class="it">' + esc(q.answer) + "</b></div>";
+      }
+    }
+    if (Q.answered) fb += '<button class="btn btn-primary" data-next="1" style="width:100%;margin-top:10px">' +
+      (Q.i + 1 < Q.qs.length ? "السؤال اللي بعده" : "شوف النتيجة") + "</button>";
+    return '<section class="sec"><div class="qcard">' + head + body + fb + "</div></section>" +
+      '<section class="sec"><a class="btn btn-soft" style="width:100%" href="#/quiz">خروج من الاختبار</a></section>';
+  }
+  function quizResultHtml() {
+    var total = Q.qs.length, score = Q.score, pct = Math.round((score / total) * 100);
+    var passed = pct >= 70;
+    var prev = Q.kind === "exam" ? S.exams[Q.lv] : S.best[Q.kind === "practice" ? "practice:" + Q.lv : "words:" + Q.lv];
+    var prevScore = prev ? prev.score : -1;
+    var isBest = score > prevScore;
+    if (Q.kind === "exam") {
+      if (!prev || pct > prev.pct) S.exams[Q.lv] = { score: score, total: total, pct: pct, date: todayKey() };
+    } else if (!prev || score > prev.score) {
+      S.best[Q.kind === "practice" ? "practice:" + Q.lv : "words:" + Q.lv] = { score: score, total: total };
+    }
+    save();
+    var msg = pct >= 85 ? "ممتاز، المستوى ده ثابت معاك." : pct >= 70 ? "نجحت — كمّل على المستوى اللي بعده." : "محتاج مراجعة، ارجع للدروس وجرب تاني.";
+    return '<section class="sec"><div class="card result">' +
+      '<div class="of">' + (Q.kind === "exam" ? "امتحان " + Q.lv : "تمرين " + Q.lv) + "</div>" +
+      '<div class="score">' + score + '<span style="font-size:1.1rem;color:var(--muted)">/' + total + "</span></div>" +
+      '<div class="of">' + pct + "%</div>" +
+      '<div class="feedback ' + (passed ? "ok" : "no") + '" style="margin-top:12px">' + (Q.kind === "exam" ? (passed ? "ناجح ✓" : "مش ناجح — 70% هي حد النجاح") : msg) + "</div>" +
+      (isBest ? '<div class="badge" style="display:inline-flex;margin-top:10px">أحسن نتيجة ليك</div>' : "") +
+      '<div style="display:flex;gap:8px;margin-top:16px">' +
+        '<button class="btn btn-primary" data-start="' + Q.kind + '" style="flex:1">كرر</button>' +
+        '<a class="btn btn-soft" href="#/quiz" style="flex:1">رجوع</a></div>' +
+      "</div></section>";
+  }
+
+  /* ---------- progress ---------- */
+  function renderProgress() {
+    var total = learnableCount(), learned = S.learned.length;
+    var perTheme = D.vocab.map(function (t) {
+      var done = t.words.filter(function (w) { return isLearned(w.it); }).length;
+      return statRow(t.theme, done + " / " + t.words.length, (done / t.words.length) * 100);
+    }).join("");
+    var exams = (D.levels || []).map(function (l) {
+      var e = S.exams[l.id];
+      return '<div class="kv"><span>امتحان ' + l.id + "</span><span>" + (e ? e.pct + "% (" + e.score + "/" + e.total + ") · " + esc(e.date) : "لسه") + "</span></div>";
+    }).join("");
+    var practices = (D.levels || []).map(function (l) {
+      var b = S.best["practice:" + l.id];
+      return '<div class="kv"><span>تمرين ' + l.id + "</span><span>" + (b ? b.score + " / " + b.total : "لسه") + "</span></div>";
+    }).join("");
+    return '<section class="sec"><div class="sec-head"><h2>تقدّمي</h2><span>محفوظ على جهازك</span></div>' +
+      '<div class="card">' + statRow("إجمالي المتقن", learned + " / " + total, total ? (learned / total) * 100 : 0) +
+        '<div class="badges"><span class="badge">' + ICON.flame + ' سلسلة أيام <b dir="ltr">' + (S.streak.days || 0) + "</b></span>" +
+        '<span class="badge">' + ICON.bolt + ' نقاط <b dir="ltr">' + (S.xp || 0) + "</b></span>" +
+        '<span class="badge">المستوى الحالي <b>' + level() + "</b></span></div></div></section>" +
+      '<section class="sec"><div class="sec-head"><h2>الامتحانات</h2></div><div class="card">' + exams + "</div></section>" +
+      '<section class="sec"><div class="sec-head"><h2>التمارين</h2></div><div class="card">' + practices + "</div></section>" +
+      '<section class="sec"><div class="sec-head"><h2>المفردات بالموضوع</h2></div><div class="card">' + perTheme + "</div></section>" +
+      '<section class="sec"><button class="btn btn-soft" data-reset="1" style="width:100%">مسح التقدّم</button></section>';
+  }
+
+  /* ---------- router ---------- */
+  function route() {
+    var h = (location.hash || "#/home").replace(/^#/, "");
+    var parts = h.split("/").filter(Boolean), top = parts[0] || "home";
+    if (top !== "quiz") Q = null;
+    render();
+    levelBar();
+    var links = document.querySelectorAll("#tabbar a");
+    for (var i = 0; i < links.length; i++) {
+      var t = links[i].getAttribute("data-tab");
+      var active = t === top || (top === "theme" && t === "vocab") || (top === "dialogue" && t === "lessons") || (top === "reading" && t === "lessons") || (top === "numbers" && t === "vocab");
+      if (active) links[i].setAttribute("aria-current", "page"); else links[i].removeAttribute("aria-current");
+    }
+    window.scrollTo(0, 0);
+  }
+  function render() {
+    var h = (location.hash || "#/home").replace(/^#/, "");
+    var parts = h.split("/").filter(Boolean), top = parts[0] || "home";
+    if (top === "home") view.innerHTML = renderHome();
+    else if (top === "lessons") view.innerHTML = renderLessons();
+    else if (top === "dialogue") view.innerHTML = renderDialogue(parts[1]);
+    else if (top === "vocab") view.innerHTML = renderVocab();
+    else if (top === "theme") view.innerHTML = renderTheme(parts[1]);
+    else if (top === "numbers") view.innerHTML = renderNumbers();
+    else if (top === "reading") view.innerHTML = parts[1] ? renderReadingDetail(parts[1]) : renderReading();
+    else if (top === "videos") view.innerHTML = renderVideos();
+    else if (top === "quiz") view.innerHTML = Q ? renderQuizRun() : renderQuizHome();
+    else if (top === "progress") view.innerHTML = renderProgress();
+    else view.innerHTML = renderHome();
+    paintXp();
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener("click", function (e) {
+    var el;
+    if ((el = e.target.closest("[data-speak]"))) { speak(el.getAttribute("data-speak")); return; }
+    if ((el = e.target.closest("[data-learn]"))) { toggleLearn(el.getAttribute("data-learn"), el); return; }
+    if ((el = e.target.closest("[data-level]"))) { setLevel(el.getAttribute("data-level")); return; }
+    if ((el = e.target.closest("[data-golevel]"))) { setLevel(el.getAttribute("data-golevel")); location.hash = "#/videos"; return; }
+    if ((el = e.target.closest("[data-letter]"))) {
+      letterIdx = parseInt(el.getAttribute("data-letter"), 10);
+      var letters = document.querySelectorAll(".letter");
+      for (var i = 0; i < letters.length; i++) letters[i].classList.remove("on");
+      el.classList.add("on");
+      document.getElementById("letterDetail").innerHTML = letterDetailHtml(letterIdx);
+      return;
+    }
+    if ((el = e.target.closest("[data-pcat]"))) {
+      phraseCat = parseInt(el.getAttribute("data-pcat"), 10);
+      var chips = document.querySelectorAll("[data-pcat]");
+      for (var j = 0; j < chips.length; j++) chips[j].classList.remove("on");
+      el.classList.add("on");
+      document.getElementById("phraseList").innerHTML = phraseListHtml(phraseCat);
+      return;
+    }
+    if ((el = e.target.closest("[data-rt]"))) {
+      var mode = el.getAttribute("data-rt");
+      document.getElementById("readBox").style.display = mode === "it" ? "" : "none";
+      document.getElementById("readAr").style.display = mode === "ar" ? "" : "none";
+      var btns = document.querySelectorAll("[data-rt]");
+      for (var k = 0; k < btns.length; k++) btns[k].classList.toggle("on", btns[k] === el);
+      return;
+    }
+    if ((el = e.target.closest("[data-rq]"))) {
+      var qi = parseInt(el.getAttribute("data-rq"), 10), oi = parseInt(el.getAttribute("data-ro"), 10);
+      var box = el.closest(".qbox");
+      if (box.getAttribute("data-done")) return;
+      box.setAttribute("data-done", "1");
+      var rr = null;
+      (D.readings || []).forEach(function (r) { if (location.hash.indexOf(r.id) !== -1) rr = r; });
+      if (!rr) return;
+      var correct = rr.qs[qi].a;
+      var opts = box.querySelectorAll(".qopt");
+      opts[correct].classList.add("correct");
+      if (oi !== correct) el.classList.add("wrong"); else addXp(5);
+      var done = document.querySelectorAll(".qbox[data-done]").length, all = document.querySelectorAll(".qbox").length;
+      var sc = document.getElementById("rqScore");
+      if (sc) sc.textContent = "جاوبت " + done + " من " + all;
+      if (done === all) { S.readDone[rr.id] = true; save(); }
+      return;
+    }
+    if ((el = e.target.closest("[data-vid]"))) {
+      var vid = el.getAttribute("data-vid"), wrap = el.closest("[data-vwrap]");
+      var meta = wrap.querySelector(".vmeta");
+      wrap.innerHTML = '<iframe class="vframe" src="https://www.youtube-nocookie.com/embed/' + vid + '?autoplay=1&rel=0" ' +
+        'title="درس إيطالي" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe>' +
+        (meta ? meta.outerHTML : "");
+      return;
+    }
+    if ((el = e.target.closest("[data-opt]"))) {
+      if (!Q || Q.answered) return;
+      var idx = parseInt(el.getAttribute("data-opt"), 10), qq = Q.qs[Q.i];
+      if (qq.type === "mc") { Q.picked = qq.opts[idx]; if (Q.picked === qq.answer) { Q.score++; addXp(10); } }
+      else { Q.picked = idx; if (idx === qq.a) { Q.score++; addXp(10); } }
+      Q.answered = true; render(); return;
+    }
+    if ((el = e.target.closest("[data-build]"))) {
+      if (!Q || Q.answered) return;
+      var wi = parseInt(el.getAttribute("data-build"), 10);
+      if (Q.build.indexOf(wi) === -1) Q.build.push(wi);
+      render(); return;
+    }
+    if ((el = e.target.closest("[data-unbuild]"))) {
+      if (!Q || Q.answered) return;
+      Q.build.splice(parseInt(el.getAttribute("data-unbuild"), 10), 1);
+      render(); return;
+    }
+    if ((el = e.target.closest("[data-check]"))) {
+      if (!Q || Q.answered) return;
+      var oq = Q.qs[Q.i];
+      var attempt = Q.build.map(function (wi) { return oq.words[wi]; }).join(" ");
+      Q.picked = norm(attempt) === norm(oq.answer) ? "ok" : "no";
+      if (Q.picked === "ok") { Q.score++; addXp(10); }
+      Q.answered = true; render(); return;
+    }
+    if ((el = e.target.closest("[data-next]"))) {
+      if (!Q) return;
+      if (Q.i + 1 < Q.qs.length) { Q.i++; Q.answered = false; Q.picked = null; Q.build = []; render(); }
+      else { Q.done = true; render(); }
+      window.scrollTo(0, 0); return;
+    }
+    if ((el = e.target.closest("[data-start]"))) { startQuiz(el.getAttribute("data-start")); return; }
+    if ((el = e.target.closest("[data-reset]"))) {
+      if (window.confirm("هتمسح كل تقدّمك على الجهاز ده. متأكد؟")) {
+        S = { learned: [], xp: 0, best: {}, streak: { last: todayKey(), days: 1 }, level: level(), exams: {}, readDone: {} };
+        save(); paintXp(); render(); toast("اتمسح التقدّم");
+      }
+      return;
+    }
+  });
+
+  window.addEventListener("hashchange", route);
+
+  /* ---------- boot ---------- */
+  touchStreak(); paintXp(); route();
+})();
+
+</script>
+</body>
+</html>
